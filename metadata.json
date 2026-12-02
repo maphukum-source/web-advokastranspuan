@@ -1,0 +1,6 @@
+{
+  "name": "Advokasi Transpuan & Kelompok Tertindas",
+  "description": "Layanan bantuan hukum, pendampingan psikologis, edukasi hak, dan perlindungan bagi transpuan serta kelompok rentan tanpa diskriminasi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
