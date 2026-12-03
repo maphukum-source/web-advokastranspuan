@@ -211,7 +211,7 @@ export function TranspuanArtGalleryModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="gallery-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#120d18]/48 p-2.5 backdrop-blur-[4px] sm:p-5"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1a1126]/30 p-2.5 backdrop-blur-[6px] sm:p-5"
       onClick={onClose}
     >
       <div
@@ -219,7 +219,7 @@ export function TranspuanArtGalleryModal({
         onClick={(ev) => ev.stopPropagation()}
       >
         {/* Curatorial Exhibition Top Header */}
-        <div className="shrink-0 border-b border-white/60 bg-white/40 px-5 py-4 backdrop-blur-md sm:px-7 sm:py-5">
+        <div className="shrink-0 border-b border-white/70 bg-white/34 px-5 py-4 sm:px-7 sm:py-5">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="min-w-0">
               <div className="font-mono-label flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-semibold tracking-[0.06em] text-[#7a3fb8]">

@@ -8,6 +8,7 @@ import {
 } from './LavenderPetalCanvas';
 
 interface HeroSectionProps {
+  lang?: 'id' | 'en';
   onSelectTopic: (topic: HelpTopic) => void;
   onOpenConsult: () => void;
 }
@@ -61,7 +62,11 @@ const LAVENDER_PALETTES = {
   soft: { calyx: '#804fc0', main: '#b280ee', light: '#dcc0fc', tip: '#f6ecff' },
 } as const;
 
-export function HeroSection({ onSelectTopic, onOpenConsult }: HeroSectionProps) {
+export function HeroSection({
+  lang = 'id',
+  onSelectTopic,
+  onOpenConsult,
+}: HeroSectionProps) {
   const fxRightRef = useRef<HTMLDivElement | null>(null);
   const petalCanvasRef = useRef<LavenderPetalCanvasHandle | null>(null);
   const [lit, setLit] = useState(false);
@@ -158,11 +163,23 @@ export function HeroSection({ onSelectTopic, onOpenConsult }: HeroSectionProps) 
       <div className="relative z-10 flex flex-col justify-center gap-7 pb-10 pt-2 lg:pb-12">
 
         <div className="font-mono-label tracking-[0.02em] text-[#141414]">
-          LAYANAN BANTUAN HUKUM,
-          <br />
-          PENDAMPINGAN PSIKOLOGIS,
-          <br />
-          DAN PERLINDUNGAN HAK.
+          {lang === 'en' ? (
+            <>
+              FREE LEGAL AID,
+              <br />
+              PSYCHOSOCIAL SUPPORT,
+              <br />
+              AND RIGHTS PROTECTION.
+            </>
+          ) : (
+            <>
+              LAYANAN BANTUAN HUKUM,
+              <br />
+              PENDAMPINGAN PSIKOLOGIS,
+              <br />
+              DAN PERLINDUNGAN HAK.
+            </>
+          )}
           <span className="mt-2.5 block h-[2px] w-9 bg-current" aria-hidden="true" />
         </div>
 
@@ -217,7 +234,9 @@ export function HeroSection({ onSelectTopic, onOpenConsult }: HeroSectionProps) 
             onClick={() => onSelectTopic('Pendampingan hukum')}
             className="liquid-btn-lav font-display inline-flex min-h-[48px] items-center gap-2.5 whitespace-nowrap rounded-full px-6 text-[17px] tracking-[0.03em] text-[#141414]"
           >
-            <span className="relative z-10">Ajukan bantuan</span>
+            <span className="relative z-10">
+              {lang === 'en' ? 'Request Help' : 'Ajukan bantuan'}
+            </span>
             <svg className="relative z-10 h-4 w-4 shrink-0" aria-hidden="true">
               <use href="#arr" />
             </svg>
@@ -235,7 +254,9 @@ export function HeroSection({ onSelectTopic, onOpenConsult }: HeroSectionProps) 
                 strokeWidth={2}
               />
             </svg>
-            <span className="relative z-10">Konsultasi daring</span>
+            <span className="relative z-10">
+              {lang === 'en' ? 'Online Consult' : 'Konsultasi daring'}
+            </span>
           </button>
         </div>
       </div>

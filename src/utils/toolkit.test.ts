@@ -36,8 +36,17 @@ test('filterSafeDirectory filters by region, category, and search text', () => {
     'Semua',
     'visum'
   );
-  assert.ok(visumSearch.length >= 2);
+  assert.ok(visumSearch.length >= 3);
   assert.ok(visumSearch.every((r) => r.category === 'Medis & Visum'));
+
+  const papuaHubs = filterSafeDirectory(
+    SAFE_DIRECTORY,
+    'Jayapura & Papua',
+    'Semua',
+    ''
+  );
+  assert.equal(papuaHubs.length, 1);
+  assert.equal(papuaHubs[0].id, 'res-shelter-papua');
 });
 
 test('buildChronologyReport formats structured local report with safe defaults', () => {

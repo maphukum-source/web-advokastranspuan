@@ -5,6 +5,10 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AboutAndMosaicSection } from './components/AboutAndMosaicSection';
+import {
+  AccessibilityToolbar,
+  type AppLanguage,
+} from './components/AccessibilityToolbar';
 import { ActivitiesHubModal } from './components/ActivitiesHubModal';
 import { ArticleVideoHubModal } from './components/ArticleVideoHubModal';
 import { ConsultationChatDrawer } from './components/ConsultationChatDrawer';
@@ -18,11 +22,14 @@ import {
 } from './components/RecoveryAndHelpSection';
 import { SafetyToolkitSection } from './components/SafetyToolkitSection';
 import { ServicesSection } from './components/ServicesSection';
+import { SupportAndTransparencySection } from './components/SupportAndTransparencySection';
 import {
   TranspuanArtGalleryModal,
   type GalleryTab,
 } from './components/TranspuanArtGalleryModal';
 import { LavenderFairyBurstOverlay } from './components/WatercolorEffects';
+import { WhatsAppChatPopover } from './components/WhatsAppChatPopover';
+import { buildWhatsAppChatUrl } from './utils/whatsapp';
 import {
   ACTIVITIES_STORAGE_KEY,
   type ActivityRegistrationRecord,
@@ -50,20 +57,23 @@ const EMPTY_CHRONOLOGY: ChronologyInput = {
 };
 
 const NAV_LINKS = [
-  { href: '#beranda', label: 'Beranda' },
-  { href: '#layanan', label: 'Layanan' },
-  { href: '#panduan-interaktif', label: 'Alat Bantu' },
-  { href: '#edukasi', label: 'Edukasi' },
-  { href: '#cerita', label: 'Cerita' },
+  { href: '#beranda', labelId: 'Beranda', labelEn: 'Home' },
+  { href: '#layanan', labelId: 'Layanan', labelEn: 'Services' },
+  { href: '#panduan-interaktif', labelId: 'Alat Bantu', labelEn: 'Safety Hub' },
+  { href: '#edukasi', labelId: 'Edukasi', labelEn: 'Education' },
+  { href: '#dukung', labelId: 'Dukung', labelEn: 'Support' },
 ];
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [lang, setLang] = useState<AppLanguage>('id');
+  const [a11yOpen, setA11yOpen] = useState(false);
   const [selectedTopic, setSelectedTopic] = useState<HelpTopic>('Pendampingan hukum');
   const [modalContent, setModalContent] = useState<ModalContent | null>(null);
   const [articleVideoOpen, setArticleVideoOpen] = useState(false);
   const [activitiesOpen, setActivitiesOpen] = useState(false);
   const [consultOpen, setConsultOpen] = useState(false);
+  const [waChatOpen, setWaChatOpen] = useState(false);
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
   const [pendingChatPrompt, setPendingChatPrompt] = useState<string | null>(null);
   const [chronology, setChronology] = useState<ChronologyInput>(EMPTY_CHRONOLOGY);
@@ -116,6 +126,8 @@ export default function App() {
     setActivitiesOpen(false);
     setGalleryState((prev) => ({ ...prev, open: false }));
     setConsultOpen(false);
+    setWaChatOpen(false);
+    setA11yOpen(false);
     setChatMessages([]);
     setPendingChatPrompt(null);
     setChronology(EMPTY_CHRONOLOGY);
@@ -152,6 +164,10 @@ export default function App() {
       lastEscRef.current = now;
       if (consultOpen) {
         setConsultOpen(false);
+      } else if (waChatOpen) {
+        setWaChatOpen(false);
+      } else if (a11yOpen) {
+        setA11yOpen(false);
       } else if (activitiesOpen) {
         setActivitiesOpen(false);
       } else if (articleVideoOpen) {
@@ -168,6 +184,8 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [
     consultOpen,
+    waChatOpen,
+    a11yOpen,
     activitiesOpen,
     articleVideoOpen,
     galleryState.open,
@@ -184,6 +202,7 @@ export default function App() {
     setModalContent(null);
     setArticleVideoOpen(false);
     setActivitiesOpen(false);
+    setWaChatOpen(false);
     setMenuOpen(false);
     setConsultOpen(true);
   }, []);
@@ -192,6 +211,7 @@ export default function App() {
     setModalContent(null);
     setArticleVideoOpen(false);
     setActivitiesOpen(false);
+    setWaChatOpen(false);
     setMenuOpen(false);
     setPendingChatPrompt(prompt);
     setConsultOpen(true);
@@ -384,41 +404,22 @@ export default function App() {
         </symbol>
       </svg>
 
-      {/* Floating Round 3D WhatsApp Chat Orb (directly above Konsultasi Daring, linked to 0821-3719-2562) */}
+      {/* Floating Round 3D WhatsApp Chat Orb + Liquid Glass Quick-Chat Box (0821-3719-2562) */}
       {!consultOpen && (
-        <div className="group fixed bottom-[86px] left-5 z-40 flex items-center gap-2.5">
-          <a
-            href="https://wa.me/6282137192562?text=Halo%20Tim%20Advokasi%20Transpuan%20%26%20Kelompok%20Tertindas%2C%20saya%20membutuhkan%20bantuan%20atau%20konsultasi%20rahasia."
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Chat WhatsApp Hotline 0821-3719-2562"
-            title="Chat WhatsApp · 0821-3719-2562"
-            className="btn-3d-glass-wa inline-flex h-[56px] w-[56px] cursor-pointer items-center justify-center rounded-full text-white no-underline"
-          >
-            <svg
-              className="relative z-10 h-7 w-7 fill-current drop-shadow-[0_1.5px_3px_rgba(4,56,22,0.65)]"
-              viewBox="0 0 32 32"
-              aria-hidden="true"
-            >
-              <path d="M16.01 3C8.84 3 3 8.83 3 16c0 2.3.6 4.55 1.74 6.53L3 29l6.65-1.74A12.94 12.94 0 0 0 16.01 29C23.18 29 29 23.17 29 16S23.18 3 16.01 3Zm0 23.62c-1.97 0-3.9-.53-5.59-1.53l-.4-.24-3.95 1.03 1.06-3.85-.26-.41A10.59 10.59 0 0 1 5.38 16c0-5.86 4.77-10.62 10.63-10.62S26.62 10.14 26.62 16 21.86 26.62 16.01 26.62Zm5.83-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.72.16-.21.32-.83 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.68.77.24 1.46.21 2.01.13.61-.09 1.89-.77 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37Z" />
-            </svg>
-          </a>
-          <span
-            aria-hidden="true"
-            className="liquid-glass pointer-events-none hidden translate-x-[-6px] whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-bold text-[#141414] opacity-0 transition duration-200 group-focus-within:translate-x-0 group-focus-within:opacity-100 group-hover:translate-x-0 group-hover:opacity-100 sm:inline-block"
-          >
-            Chat WhatsApp · 0821-3719-2562
-          </span>
-        </div>
+        <WhatsAppChatPopover
+          open={waChatOpen}
+          onToggle={() => setWaChatOpen((prev) => !prev)}
+          onClose={() => setWaChatOpen(false)}
+        />
       )}
 
-      {/* Floating Konsultasi Daring chat trigger (bottom-left, 3D extruded smoked-black glass) */}
+      {/* Floating Konsultasi Daring chat trigger (bottom-left, compact on mobile, 3D extruded smoked-black glass) */}
       {!consultOpen && (
         <button
           type="button"
           onClick={handleOpenConsult}
           aria-label="Buka chat Konsultasi Daring"
-          className="btn-3d-glass-black bottom-5 left-5 z-40 inline-flex min-h-[50px] cursor-pointer items-center gap-2.5 rounded-full px-5 text-sm font-bold tracking-[0.01em] text-white"
+          className="btn-3d-glass-black bottom-3 left-3 z-40 inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full px-3.5 text-xs font-bold tracking-[0.01em] text-white sm:bottom-5 sm:left-5 sm:min-h-[50px] sm:gap-2.5 sm:px-5 sm:text-sm"
         >
           <svg
             className="relative z-10 h-4 w-4 shrink-0 text-[#e7ceff] drop-shadow-[0_1.5px_2px_rgba(0,0,0,0.75)]"
@@ -432,36 +433,43 @@ export default function App() {
               strokeWidth={2.3}
             />
           </svg>
-          <span className="relative z-10">Konsultasi daring</span>
+          <span className="relative z-10 sm:hidden">
+            {lang === 'en' ? 'Consult' : 'Konsultasi'}
+          </span>
+          <span className="relative z-10 hidden sm:inline">
+            {lang === 'en' ? 'Online consult' : 'Konsultasi daring'}
+          </span>
         </button>
       )}
 
-      {/* Floating Quick-Exit safety button (always accessible above chat, 3D extruded ruby-red glass) */}
+      {/* Floating Quick-Exit safety button (always accessible above chat, compact on mobile, 3D extruded ruby-red glass) */}
       <button
         type="button"
         onClick={triggerQuickExit}
         aria-label="Keluar cepat dari situs ini"
-        className="btn-3d-glass-red bottom-5 right-5 z-[60] inline-flex min-h-[50px] cursor-pointer items-center gap-2 rounded-full px-5 text-sm font-bold tracking-[0.01em] text-white"
+        className="btn-3d-glass-red bottom-3 right-3 z-[60] inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-xs font-bold tracking-[0.01em] text-white sm:bottom-5 sm:right-5 sm:min-h-[50px] sm:gap-2 sm:px-5 sm:text-sm"
       >
-        <span className="relative z-10 text-[15px] leading-none" aria-hidden="true">✕</span>
-        <span className="relative z-10">Keluar cepat</span>
+        <span className="relative z-10 text-[14px] leading-none sm:text-[15px]" aria-hidden="true">✕</span>
+        <span className="relative z-10">
+          {lang === 'en' ? 'Quick exit' : 'Keluar cepat'}
+        </span>
         <small className="relative z-10 hidden font-medium opacity-95 sm:inline">(Esc 2×)</small>
       </button>
 
       {/* Sticky 3-Zone Top Bar with luminous Liquid Glass translucency */}
       <header className="sticky top-0 z-30 border-b border-white/60 bg-[#fdf8f8]/30 shadow-[0_12px_32px_-20px_rgba(110,48,175,0.34),inset_0_1px_0_rgba(255,255,255,0.75)] backdrop-blur-lg backdrop-saturate-[1.75]">
-        <div className="mx-auto flex min-h-[72px] max-w-[1240px] items-center justify-between gap-6 px-4 sm:px-6 lg:gap-8 lg:px-8">
+        <div className="mx-auto flex min-h-[72px] max-w-[1240px] items-center justify-between gap-4 px-4 sm:px-6 lg:gap-6 lg:px-8">
           {/* Zone 1: Brand mark */}
           <a
             href="#beranda"
-            className="flex shrink-0 items-center gap-3 pr-6 text-[#141414] no-underline lg:border-r-[1.5px] lg:border-[#141414]/75"
+            className="flex shrink-0 items-center gap-2.5 pr-4 text-[#141414] no-underline sm:gap-3 lg:border-r-[1.5px] lg:border-[#141414]/75 lg:pr-6"
           >
-            <svg className="h-10 w-11 shrink-0 text-[#7a3fb8]" aria-hidden="true">
+            <svg className="h-9 w-10 shrink-0 text-[#7a3fb8] sm:h-10 sm:w-11" aria-hidden="true">
               <use href="#scale" />
             </svg>
-            <span className="whitespace-nowrap text-[15px] font-semibold leading-[1.15]">
+            <span className="whitespace-nowrap text-[14px] font-semibold leading-[1.15] sm:text-[15px]">
               Advokasi Transpuan
-              <span className="block text-[13px] font-medium text-[#3d3542]">
+              <span className="block text-[12px] font-medium text-[#3d3542] sm:text-[13px]">
                 &amp; Kelompok Tertindas
               </span>
             </span>
@@ -470,27 +478,37 @@ export default function App() {
           {/* Zone 2: Clean single-line navigation links */}
           <nav
             aria-label="Navigasi utama"
-            className="hidden flex-1 items-center gap-5 lg:flex"
+            className="hidden flex-1 items-center gap-4 lg:flex"
           >
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="font-display whitespace-nowrap shrink-0 px-2.5 py-2 text-[16px] tracking-[0.02em] text-[#141414] transition-colors hover:text-[#7a3fb8]"
+                className="font-display whitespace-nowrap shrink-0 px-2 py-2 text-[16px] tracking-[0.02em] text-[#141414] transition-colors hover:text-[#7a3fb8]"
               >
-                {link.label}
+                {lang === 'en' ? link.labelEn : link.labelId}
               </a>
             ))}
           </nav>
 
-          {/* Zone 3: Single primary CTA (desktop) + menu button (mobile) */}
-          <div className="flex shrink-0 items-center gap-3">
+          {/* Zone 3: Accessibility & Language + Single primary CTA (desktop) + menu button (mobile) */}
+          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+            <AccessibilityToolbar
+              lang={lang}
+              onChangeLang={setLang}
+              open={a11yOpen}
+              onToggle={() => setA11yOpen((prev) => !prev)}
+              onClose={() => setA11yOpen(false)}
+            />
+
             <a
               href="#bantuan"
               onClick={() => handleSelectTopic('Pendampingan hukum')}
-              className="liquid-btn-lav font-display hidden min-h-[46px] items-center gap-2 whitespace-nowrap rounded-full px-5 text-[16px] tracking-[0.03em] text-[#141414] lg:inline-flex"
+              className="liquid-btn-lav font-display hidden min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full px-5 text-[15.5px] tracking-[0.03em] text-[#141414] lg:inline-flex"
             >
-              <span className="relative z-10">Hubungi Kami</span>
+              <span className="relative z-10">
+                {lang === 'en' ? 'Contact Us' : 'Hubungi Kami'}
+              </span>
               <svg className="relative z-10 h-4 w-4 shrink-0" aria-hidden="true">
                 <use href="#arr" />
               </svg>
@@ -538,7 +556,7 @@ export default function App() {
                   onClick={() => setMenuOpen(false)}
                   className="font-display flex min-h-[44px] items-center px-2 text-[17px] tracking-[0.02em] text-[#141414] hover:text-[#7a3fb8]"
                 >
-                  {link.label}
+                  {lang === 'en' ? link.labelEn : link.labelId}
                 </a>
               ))}
               <a
@@ -549,7 +567,9 @@ export default function App() {
                 }}
                 className="liquid-btn-lav font-display mt-2 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-5 text-[16px] tracking-[0.03em] text-[#141414]"
               >
-                <span className="relative z-10">Hubungi Kami</span>
+                <span className="relative z-10">
+                  {lang === 'en' ? 'Contact Us' : 'Hubungi Kami'}
+                </span>
                 <svg className="relative z-10 h-4 w-4 shrink-0" aria-hidden="true">
                   <use href="#arr" />
                 </svg>
@@ -559,8 +579,50 @@ export default function App() {
         )}
       </header>
 
+      {/* Optional English Allies & Emergency Quick-Guide Banner when EN mode is active */}
+      {lang === 'en' && (
+        <div
+          role="region"
+          aria-label="English Quick Guide for Allies and International Supporters"
+          data-testid="english-guide-banner"
+          className="relative z-20 border-b border-[#d9c0f0] bg-[#f4e9fc]/88 backdrop-blur-md"
+        >
+          <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-3 px-4 py-2.5 text-xs text-[#26123a] sm:px-6 lg:px-8">
+            <p className="m-0 leading-relaxed">
+              <strong className="font-bold text-[#5e2498]">English Overview:</strong>{' '}
+              Free 24/7 legal aid, trauma-informed counseling, and nationwide safe-shelter referrals for transpuan &amp; marginalized communities in Indonesia. Emergency &amp; WhatsApp Hotline:{' '}
+              <strong className="font-mono-label">0821-3719-2562</strong>.
+            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href={buildWhatsAppChatUrl('Hello, I am reaching out in English regarding support or solidarity partnership.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full bg-[#168f46] px-3 py-1 font-bold text-white no-underline hover:brightness-110"
+              >
+                WhatsApp ↗
+              </a>
+              <a
+                href="#dukung"
+                className="rounded-full border border-[#8440c6]/45 bg-white/80 px-3 py-1 font-bold text-[#4a1d7c] no-underline hover:bg-white"
+              >
+                Support &amp; Transparency
+              </a>
+              <button
+                type="button"
+                onClick={() => setLang('id')}
+                className="cursor-pointer rounded-full border border-[#cbb4e0] bg-transparent px-2.5 py-1 font-semibold text-[#4a1d7c] hover:bg-white/60"
+              >
+                Kembali ke ID
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <main className="relative z-10">
         <HeroSection
+          lang={lang}
           onSelectTopic={handleSelectTopic}
           onOpenConsult={handleOpenConsult}
         />
@@ -589,6 +651,7 @@ export default function App() {
             setModalContent({ kind: 'story', story });
           }}
         />
+        <SupportAndTransparencySection lang={lang} />
         <RecoveryAndHelpSection
           selectedTopic={selectedTopic}
           prefillDraft={formDraft}
@@ -693,6 +756,14 @@ export default function App() {
                     className="inline-block py-1 text-[#d9d1de] transition-colors hover:text-[#c391ec]"
                   >
                     Tentang kami
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#dukung"
+                    className="inline-block py-1 text-[#d9d1de] transition-colors hover:text-[#c391ec]"
+                  >
+                    Transparansi &amp; Donasi
                   </a>
                 </li>
                 <li>

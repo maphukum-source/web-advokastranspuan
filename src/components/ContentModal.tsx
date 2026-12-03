@@ -60,7 +60,7 @@ export function ContentModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="reader-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#120d18]/50 p-3 backdrop-blur-[4px] sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1a1126]/30 p-3 backdrop-blur-[6px] sm:p-6"
       onClick={onClose}
     >
       {/* Lightweight lavender fairy-dust ambiance surrounding the opened box */}
@@ -97,7 +97,7 @@ export function ContentModal({
                 aria-hidden="true"
               />
             </div>
-            <figcaption className="border-b border-[#ece4ee] bg-[#f7eefb] px-6 py-2.5 text-[12.5px] italic text-[#4d4650] sm:px-8">
+            <figcaption className="border-b border-white/70 bg-white/46 px-6 py-2.5 text-[12.5px] italic text-[#2a2033] sm:px-8">
               {content.story.imageCaption}
             </figcaption>
           </figure>
@@ -147,15 +147,15 @@ export function ContentModal({
           </h2>
 
           {content.kind === 'education' ? (
-            <div className="space-y-5 text-[15.5px] leading-[1.68] text-[#2b2030]">
+            <div className="space-y-4 rounded-2xl border border-white/80 bg-white/54 p-5 text-[15.5px] leading-[1.7] text-[#18121f] shadow-[inset_0_1px_1px_rgba(255,255,255,0.88)] sm:p-6">
               {content.item.sections.map((sec) => (
                 <div key={sec.heading}>
-                  <h3 className="mb-1.5 text-base font-bold text-[#141414]">
+                  <h3 className="mb-1.5 text-base font-bold text-[#110c16]">
                     {sec.heading}
                   </h3>
                   <p className="m-0">{sec.body}</p>
                   {sec.bullets && (
-                    <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-[#4d4650]">
+                    <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-[#2a2033]">
                       {sec.bullets.map((b) => (
                         <li key={b}>{b}</li>
                       ))}
@@ -165,19 +165,17 @@ export function ContentModal({
               ))}
             </div>
           ) : (
-            <div className="space-y-8">
-              {content.story.chapters.map((chapter, cIdx) => (
+            <div className="space-y-6">
+              {content.story.chapters.map((chapter) => (
                 <section
                   key={chapter.subheading}
-                  className={
-                    cIdx > 0 ? 'border-t border-[#e7dce9] pt-7' : undefined
-                  }
+                  className="rounded-2xl border border-white/80 bg-white/52 p-5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.88)] sm:p-6"
                 >
-                  <h3 className="font-mono-label mb-3 text-xs font-bold uppercase tracking-[0.06em] text-[#7a3fb8]">
+                  <h3 className="font-mono-label mb-3 text-xs font-bold uppercase tracking-[0.06em] text-[#6b2ea8]">
                     {chapter.subheading}
                   </h3>
 
-                  <div className="max-w-[66ch] space-y-4 text-[16px] leading-[1.78] text-[#261d2b]">
+                  <div className="max-w-[66ch] space-y-4 text-[16px] leading-[1.78] text-[#17111e]">
                     {chapter.paragraphs.map((p, pIdx) => (
                       <p key={pIdx} className="m-0">
                         {p}
@@ -186,8 +184,8 @@ export function ContentModal({
                   </div>
 
                   {chapter.illustration && (
-                    <figure className="my-6 overflow-hidden rounded-md border border-[#e3d7e8] bg-white shadow-[0_12px_32px_-20px_rgba(74,29,124,0.38)]">
-                      <div className="aspect-[16/9] w-full overflow-hidden bg-[#efe2f8]">
+                    <figure className="my-6 overflow-hidden rounded-xl border border-white/80 bg-white/48 shadow-[0_12px_32px_-20px_rgba(74,29,124,0.34)]">
+                      <div className="aspect-[16/9] w-full overflow-hidden bg-[#efe2f8]/60">
                         <img
                           src={chapter.illustration.src}
                           alt={chapter.illustration.alt}
@@ -200,14 +198,14 @@ export function ContentModal({
                           }}
                         />
                       </div>
-                      <figcaption className="border-t border-[#efe7f2] bg-[#faf5fc] px-4 py-2.5 text-[13px] italic text-[#4d4650]">
+                      <figcaption className="border-t border-white/70 bg-white/54 px-4 py-2.5 text-[13px] italic text-[#2a2033]">
                         {chapter.illustration.caption}
                       </figcaption>
                     </figure>
                   )}
 
                   {chapter.pullQuote && (
-                    <blockquote className="my-6 border-y border-[#d6c2e4] py-4 text-[19px] font-medium italic leading-[1.55] text-[#4a1d7c]">
+                    <blockquote className="my-5 rounded-xl border border-[#c391ec]/45 bg-white/56 px-5 py-4 text-[19px] font-medium italic leading-[1.55] text-[#431773]">
                       “{chapter.pullQuote}”
                     </blockquote>
                   )}

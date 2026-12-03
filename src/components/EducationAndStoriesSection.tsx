@@ -258,10 +258,13 @@ function StoryCard({
             ev.stopPropagation();
             handleOpenStory(ev);
           }}
-          className="mt-1 inline-flex min-h-[44px] cursor-pointer items-center gap-2 self-start border-0 bg-transparent p-0 text-sm font-semibold uppercase tracking-[0.02em] text-[#141414] transition-colors hover:text-[#7a3fb8]"
+          className="btn-3d-glass-lavender mt-2 inline-flex min-h-[42px] cursor-pointer self-start items-center gap-2 rounded-full px-5 text-sm font-bold tracking-[0.015em] text-white"
         >
-          Baca cerita lengkap
-          <svg className="h-4 w-4" aria-hidden="true">
+          <span className="relative z-10">Baca cerita lengkap</span>
+          <svg
+            className="relative z-10 h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            aria-hidden="true"
+          >
             <use href="#arr" />
           </svg>
         </button>

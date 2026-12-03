@@ -156,7 +156,13 @@ export type DirectoryRegion =
   | 'Jabodetabek'
   | 'Bandung & Jabar'
   | 'Yogyakarta & Jateng'
-  | 'Surabaya & Jatim';
+  | 'Surabaya & Jatim'
+  | 'Medan & Sumatra'
+  | 'Bali & Nusa Tenggara'
+  | 'Balikpapan & Kalimantan'
+  | 'Makassar & Sulawesi'
+  | 'Ambon & Maluku'
+  | 'Jayapura & Papua';
 
 export interface SafeResource {
   id: string;
@@ -185,6 +191,12 @@ export const DIRECTORY_REGIONS: DirectoryRegion[] = [
   'Bandung & Jabar',
   'Yogyakarta & Jateng',
   'Surabaya & Jatim',
+  'Medan & Sumatra',
+  'Bali & Nusa Tenggara',
+  'Balikpapan & Kalimantan',
+  'Makassar & Sulawesi',
+  'Ambon & Maluku',
+  'Jayapura & Papua',
 ];
 
 export const SAFE_DIRECTORY: SafeResource[] = [
@@ -282,6 +294,78 @@ export const SAFE_DIRECTORY: SafeResource[] = [
     description:
       'Rujukan pemeriksaan medis pasca kekerasan, pendampingan visum, dan konseling pemulihan awal di Jawa Timur.',
     contactLabel: 'Koordinasi via Formulir Aman / Hotline',
+    recommendedTopic: 'Perlindungan & rujukan',
+  },
+  {
+    id: 'res-hukum-sumatra',
+    name: 'Simpul Paralegal & Bantuan Hukum Medan–Sumatra',
+    region: 'Medan & Sumatra',
+    category: 'Bantuan Hukum',
+    hours: 'Senin–Sabtu · 09.00–18.00 WIB (Darurat 24 Jam)',
+    accessNote: 'Gratis · Jejaring pengacara Sumatra Utara & Riau',
+    description:
+      'Pendampingan pemeriksaan aparat, advokasi persekusi, pengusiran sepihak, dan rujukan bantuan hukum lintas kota Sumatra.',
+    contactLabel: 'Koordinasi Hotline & WA 0821-3719-2562',
+    recommendedTopic: 'Pendampingan hukum',
+  },
+  {
+    id: 'res-konseling-bali',
+    name: 'Ruang Pulih & Dukungan Psikososial Bali–Nusa Tenggara',
+    region: 'Bali & Nusa Tenggara',
+    category: 'Konseling',
+    hours: 'Senin–Sabtu · 10.00–19.00 WITA',
+    accessNote: 'Tatap muka ramah & daring aman',
+    description:
+      'Konseling psikologis afirmatif, pemulihan trauma, serta pendampingan komunitas transpuan di Denpasar, Mataram, dan Kupang.',
+    contactLabel: 'Koordinasi Hotline & WA 0821-3719-2562',
+    recommendedTopic: 'Konseling psikososial',
+  },
+  {
+    id: 'res-shelter-kalimantan',
+    name: 'Pos Perlindungan & Rumah Singgah Kalimantan',
+    region: 'Balikpapan & Kalimantan',
+    category: 'Rumah Aman',
+    hours: 'Penilaian Risiko 24 Jam · WITA',
+    accessNote: 'Lokasi dirahasiakan · Evakuasi aman',
+    description:
+      'Rujukan tempat singgah sementara bagi penyintas kekerasan atau ancaman langsung di Balikpapan, Samarinda, dan Banjarmasin.',
+    contactLabel: 'Asesmen cepat via WA 0821-3719-2562',
+    recommendedTopic: 'Perlindungan & rujukan',
+  },
+  {
+    id: 'res-hukum-makassar',
+    name: 'Jejaring Advokasi & Pendampingan Makassar–Sulawesi',
+    region: 'Makassar & Sulawesi',
+    category: 'Bantuan Hukum',
+    hours: 'Senin–Sabtu · 09.00–18.00 WITA',
+    accessNote: 'Paralegal komunitas & LBH mitra',
+    description:
+      'Pendampingan hukum diskriminasi kerja, pencatatan administrasi kependudukan, serta respons cepat kekerasan di Sulawesi.',
+    contactLabel: 'Koordinasi Hotline & WA 0821-3719-2562',
+    recommendedTopic: 'Pendampingan hukum',
+  },
+  {
+    id: 'res-medis-maluku',
+    name: 'Layanan Medis Ramah & Pendamping Visum Ambon–Maluku',
+    region: 'Ambon & Maluku',
+    category: 'Medis & Visum',
+    hours: '24 Jam · Koordinasi Klinik & IGD Mitra WIT',
+    accessNote: 'Rahasia medis · Tanpa stigma',
+    description:
+      'Pendampingan pemeriksaan medis darurat, visum et repertum, dan akses kesehatan seksual/reproduksi ramah transpuan di Maluku.',
+    contactLabel: 'Koordinasi Hotline & WA 0821-3719-2562',
+    recommendedTopic: 'Perlindungan & rujukan',
+  },
+  {
+    id: 'res-shelter-papua',
+    name: 'Simpul Perlindungan & Pemulihan Jayapura–Papua',
+    region: 'Jayapura & Papua',
+    category: 'Rumah Aman',
+    hours: 'Siaga 24 Jam · WIT',
+    accessNote: 'Aman · Pendampingan komunitas Tanah Papua',
+    description:
+      'Rujukan ruang aman sementara, pendampingan keluarga dan komunitas, serta penghubung advokasi hukum bagi transpuan di Papua.',
+    contactLabel: 'Koordinasi Hotline & WA 0821-3719-2562',
     recommendedTopic: 'Perlindungan & rujukan',
   },
 ];

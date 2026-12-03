@@ -15,6 +15,7 @@ import {
   type DirectoryRegion,
   type TriageScenarioId,
 } from '../utils/toolkit';
+import { buildWhatsAppChatUrl } from '../utils/whatsapp';
 import { FairyDustCanvas } from './WatercolorEffects';
 
 type WorkbenchTab = 'triage' | 'chronology' | 'directory';
@@ -668,21 +669,37 @@ export function SafetyToolkitSection({
                         </div>
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onJumpToHelpWithDraft(
-                            item.recommendedTopic,
-                            `Mohon rujukan ke: ${item.name} (${item.region} — ${item.category}).`
-                          )
-                        }
-                        className="liquid-btn-clear inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2 self-start whitespace-nowrap rounded-full px-4 text-sm font-semibold text-[#141414] md:self-center"
-                      >
-                        <span className="relative z-10">Minta rujukan</span>
-                        <svg className="relative z-10 h-4 w-4 shrink-0" aria-hidden="true">
-                          <use href="#arr" />
-                        </svg>
-                      </button>
+                      <div className="flex flex-wrap items-center gap-2 self-start md:self-center">
+                        <a
+                          href={buildWhatsAppChatUrl(
+                            `Halo Posko, saya membutuhkan koordinasi rujukan ke ${item.name} (${item.region} — ${item.category}).`
+                          )}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Chat WhatsApp koordinasi ${item.name}`}
+                          className="inline-flex min-h-[42px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#a8f5c4]/75 bg-gradient-to-b from-[#25cc64] via-[#1aa24d] to-[#127f3b] px-3.5 text-xs font-bold text-white no-underline shadow-[0_8px_18px_-6px_rgba(14,122,55,0.48)] transition hover:brightness-105"
+                        >
+                          <span>Chat WA</span>
+                          <svg className="h-3.5 w-3.5 shrink-0" aria-hidden="true">
+                            <use href="#arr" />
+                          </svg>
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onJumpToHelpWithDraft(
+                              item.recommendedTopic,
+                              `Mohon rujukan ke: ${item.name} (${item.region} — ${item.category}).`
+                            )
+                          }
+                          className="liquid-btn-clear inline-flex min-h-[42px] shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-semibold text-[#141414]"
+                        >
+                          <span className="relative z-10">Minta rujukan</span>
+                          <svg className="relative z-10 h-4 w-4 shrink-0" aria-hidden="true">
+                            <use href="#arr" />
+                          </svg>
+                        </button>
+                      </div>
                     </li>
                   ))}
                 </ul>

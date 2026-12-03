@@ -87,7 +87,7 @@ export function ArticleVideoHubModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="edu-hub-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#120d18]/48 p-2.5 backdrop-blur-[4px] sm:p-5"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1a1126]/30 p-2.5 backdrop-blur-[6px] sm:p-5"
       onClick={onClose}
     >
       <div
@@ -95,7 +95,7 @@ export function ArticleVideoHubModal({
         onClick={(ev) => ev.stopPropagation()}
       >
         {/* Hub Top Header */}
-        <div className="shrink-0 border-b border-white/60 bg-white/40 px-5 py-3.5 backdrop-blur-md sm:px-7 sm:py-4">
+        <div className="shrink-0 border-b border-white/70 bg-white/32 px-5 py-3.5 sm:px-7 sm:py-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="min-w-0">
               <div className="font-mono-label flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] font-semibold tracking-[0.06em] text-[#7a3fb8]">
@@ -224,10 +224,10 @@ export function ArticleVideoHubModal({
                         key={vid.id}
                         type="button"
                         onClick={() => setSelectedVideoId(vid.id)}
-                        className={`group flex cursor-pointer items-center gap-3.5 rounded-lg border p-3 text-left transition-colors ${
+                        className={`group flex cursor-pointer items-center gap-3.5 rounded-xl border p-3 text-left transition-colors ${
                           isSelected
-                            ? 'border-[#7a3fb8] bg-[#f5e9fd]'
-                            : 'border-[#e3d7ea] bg-white hover:border-[#b785df] hover:bg-[#faf4fc]'
+                            ? 'border-[#7a3fb8] bg-[#f4e5fd]/75'
+                            : 'border-white/75 bg-white/52 hover:border-[#b785df] hover:bg-white/70'
                         }`}
                       >
                         <div className="relative aspect-video w-28 shrink-0 overflow-hidden rounded bg-[#20152b] sm:w-32">
@@ -374,20 +374,20 @@ export function ArticleVideoHubModal({
                 </p>
               </header>
 
-              <figure className="m-0 overflow-hidden rounded-lg border border-[#e3d7ea] bg-[#f4edf7] p-2.5">
+              <figure className="m-0 overflow-hidden rounded-xl border border-white/75 bg-white/48 p-2.5">
                 <img
                   src={selectedArticle.image}
                   alt={selectedArticle.imageAlt}
                   referrerPolicy="no-referrer"
                   className="aspect-[16/9] w-full rounded object-cover"
                 />
-                <figcaption className="mt-2 px-1 text-xs italic text-[#5b5063]">
+                <figcaption className="mt-2 px-1 text-xs italic text-[#2a2033]">
                   {selectedArticle.imageCaption}
                 </figcaption>
               </figure>
 
               {/* Key Takeaways Box */}
-              <div className="border-y border-[#dfd1e8] bg-[#faf4fc] px-5 py-4">
+              <div className="rounded-xl border border-white/80 bg-white/56 px-5 py-4">
                 <div className="font-mono-label text-[11px] font-semibold tracking-[0.06em] text-[#7a3fb8]">
                   RINGKASAN POIN PENTING
                 </div>

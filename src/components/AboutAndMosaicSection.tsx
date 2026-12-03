@@ -5,6 +5,7 @@ import {
   AUCTION_BENEFICIARY,
   type GalleryCategory,
 } from '../utils/galleryAuction';
+import { buildWhatsAppChatUrl } from '../utils/whatsapp';
 import {
   AnimatedChars,
   FairyDustCanvas,
@@ -370,17 +371,33 @@ export function AboutAndMosaicSection({
               <button
                 type="button"
                 onClick={handleCopyHotline}
-                className="inline-flex min-h-[46px] cursor-pointer items-center rounded-md border border-white/25 bg-white/10 px-4 text-xs font-semibold text-white transition-colors hover:bg-white/20"
+                className="liquid-btn-dark inline-flex min-h-[46px] cursor-pointer items-center rounded-full px-4 text-xs font-bold tracking-[0.02em] text-white"
               >
-                {copiedHotline ? 'Nomor disalin' : 'Salin nomor'}
+                <span className="relative z-10">
+                  {copiedHotline ? 'Nomor disalin' : 'Salin nomor'}
+                </span>
               </button>
+              <a
+                href={buildWhatsAppChatUrl(
+                  'Halo Posko Darurat, saya membutuhkan bantuan mendesak segera.'
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Chat WhatsApp darurat 0821-3719-2562"
+                className="btn-3d-glass-wa inline-flex min-h-[46px] shrink-0 items-center gap-1.5 rounded-full px-4 text-sm font-bold text-white no-underline"
+              >
+                <span className="relative z-10">Chat WA</span>
+                <svg className="relative z-10 h-4 w-4 shrink-0" aria-hidden="true">
+                  <use href="#arr" />
+                </svg>
+              </a>
               <a
                 href="tel:+6282137192562"
                 aria-label="Telepon hotline darurat 0821-3719-2562"
-                className="font-display inline-flex min-h-[46px] shrink-0 items-center gap-2 rounded-md bg-[#c391ec] px-4 text-[16px] tracking-[0.03em] text-[#141414] transition hover:brightness-105"
+                className="btn-3d-glass-lavender font-display inline-flex min-h-[46px] shrink-0 items-center gap-2 rounded-full px-5 text-[16px] tracking-[0.03em] text-[#240b3d] no-underline"
               >
-                <span>Hubungi</span>
-                <svg className="h-4 w-4" aria-hidden="true">
+                <span className="relative z-10">Hubungi</span>
+                <svg className="relative z-10 h-4 w-4 shrink-0" aria-hidden="true">
                   <use href="#arr" />
                 </svg>
               </a>

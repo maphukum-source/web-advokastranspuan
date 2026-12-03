@@ -7,6 +7,16 @@ import {
   type HelpSubmissionReceipt,
   type HelpTopic,
 } from '../utils/advocacy';
+import {
+  normalizeReferenceId,
+  type PublicHelpCaseStatus,
+} from '../utils/caseStore';
+import {
+  DEFAULT_HELP_RECIPIENT_EMAIL,
+  buildHelpMailtoUrl,
+  type EmailNotificationResult,
+} from '../utils/helpEmail';
+import { buildWhatsAppChatUrl } from '../utils/whatsapp';
 import { FairyDustCanvas } from './WatercolorEffects';
 
 export interface FormDraftPrefill {
@@ -34,10 +44,28 @@ export function RecoveryAndHelpSection({
   const [kontak, setKontak] = useState('');
   const [cerita, setCerita] = useState('');
   const [darurat, setDarurat] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [receipt, setReceipt] = useState<HelpSubmissionReceipt | null>(null);
+  const [emailNotice, setEmailNotice] =
+    useState<EmailNotificationResult | null>(null);
+  const [receiptSummaryMeta, setReceiptSummaryMeta] = useState<{
+    darurat: boolean;
+    ceritaRingkas: string;
+    ceritaLengkap: string;
+    createdAt: string;
+  } | null>(null);
+  const [copiedRef, setCopiedRef] = useState(false);
   const [draftTransferred, setDraftTransferred] = useState(false);
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
+
+  // Case status lookup state
+  const [lookupCode, setLookupCode] = useState('');
+  const [lookupLoading, setLookupLoading] = useState(false);
+  const [lookupError, setLookupError] = useState<string | null>(null);
+  const [lookupResult, setLookupResult] = useState<PublicHelpCaseStatus | null>(
+    null
+  );
 
   useEffect(() => {
     setTopik(selectedTopic);
@@ -50,7 +78,7 @@ export function RecoveryAndHelpSection({
     }
   }, [prefillDraft]);
 
-  const handleSubmit = (ev: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (ev: React.FormEvent<HTMLFormElement>) => {
     ev.preventDefault();
     const values = { nama, topik, kontak, cerita, darurat };
     const validation = validateHelpRequest(values);
@@ -59,8 +87,116 @@ export function RecoveryAndHelpSection({
       setReceipt(null);
       return;
     }
+
     setErrorMsg(null);
-    setReceipt(buildSubmissionSummary(values));
+    setSubmitting(true);
+    setCopiedRef(false);
+
+    try {
+      const response = await fetch('/api/help-requests', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(values),
+      });
+      const data = await response.json();
+      if (!response.ok || !data?.referenceId) {
+        throw new Error(data?.error || 'Gagal menyimpan permintaan di posko.');
+      }
+
+      const serverReceipt: HelpSubmissionReceipt = {
+        referenceId: String(data.referenceId),
+        alias: String(data.alias || 'Sahabat Anonim'),
+        topik: (data.topik as HelpTopic) || topik,
+        kontak: String(data.kontak || kontak),
+        darurat: Boolean(data.darurat ?? darurat),
+        message: String(data.message || ''),
+        emergencyBanner: data.emergencyBanner
+          ? String(data.emergencyBanner)
+          : undefined,
+      };
+      setReceipt(serverReceipt);
+      setEmailNotice(
+        data.emailNotification
+          ? (data.emailNotification as EmailNotificationResult)
+          : {
+              recipient: DEFAULT_HELP_RECIPIENT_EMAIL,
+              status: 'pending_config',
+            }
+      );
+      setReceiptSummaryMeta({
+        darurat,
+        ceritaRingkas: cerita.trim().slice(0, 180),
+        ceritaLengkap: cerita.trim(),
+        createdAt: String(data.createdAt || new Date().toISOString()),
+      });
+      setLookupCode(serverReceipt.referenceId);
+      if (data.status) {
+        setLookupResult(data.status as PublicHelpCaseStatus);
+        setLookupError(null);
+      }
+    } catch {
+      // Graceful local fallback if server is temporarily unreachable
+      const fallback = buildSubmissionSummary(values);
+      setReceipt(fallback);
+      setEmailNotice({
+        recipient: DEFAULT_HELP_RECIPIENT_EMAIL,
+        status: 'pending_config',
+      });
+      setReceiptSummaryMeta({
+        darurat,
+        ceritaRingkas: cerita.trim().slice(0, 180),
+        ceritaLengkap: cerita.trim(),
+        createdAt: new Date().toISOString(),
+      });
+      setLookupCode(fallback.referenceId);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleLookupStatus = async (ev: React.FormEvent<HTMLFormElement>) => {
+    ev.preventDefault();
+    const normalized = normalizeReferenceId(lookupCode);
+    if (!normalized) {
+      setLookupError('Masukkan kode rujukan yang valid, misalnya ADV-7A4C2B.');
+      setLookupResult(null);
+      return;
+    }
+
+    setLookupLoading(true);
+    setLookupError(null);
+    try {
+      const response = await fetch(
+        `/api/help-requests/${encodeURIComponent(normalized)}`
+      );
+      const data = await response.json();
+      if (!response.ok || !data?.status) {
+        setLookupResult(null);
+        setLookupError(
+          data?.error ||
+            'Kode rujukan belum ditemukan. Periksa kembali atau hubungi WhatsApp 0821-3719-2562.'
+        );
+        return;
+      }
+      setLookupResult(data.status as PublicHelpCaseStatus);
+    } catch {
+      setLookupResult(null);
+      setLookupError(
+        'Gagal terhubung ke posko. Coba beberapa saat lagi atau hubungi WhatsApp 0821-3719-2562.'
+      );
+    } finally {
+      setLookupLoading(false);
+    }
+  };
+
+  const handleCopyRef = async (refId: string) => {
+    try {
+      await navigator.clipboard.writeText(refId);
+    } catch {
+      // Ignore clipboard error in restricted headless contexts
+    }
+    setCopiedRef(true);
+    window.setTimeout(() => setCopiedRef(false), 2400);
   };
 
   const handleClearForm = () => {
@@ -70,8 +206,40 @@ export function RecoveryAndHelpSection({
     setDarurat(false);
     setErrorMsg(null);
     setReceipt(null);
+    setEmailNotice(null);
+    setReceiptSummaryMeta(null);
+    setCopiedRef(false);
     setDraftTransferred(false);
   };
+
+  const waReceiptHref = receipt
+    ? buildWhatsAppChatUrl(
+        [
+          `Kode Rujukan: ${receipt.referenceId}`,
+          `Jenis Bantuan: ${receipt.topik}`,
+          receiptSummaryMeta?.darurat ? 'Prioritas: DARURAT (butuh respons cepat)' : 'Prioritas: Reguler',
+          receiptSummaryMeta?.ceritaRingkas
+            ? `Ringkasan: ${receiptSummaryMeta.ceritaRingkas}`
+            : 'Saya baru mengirim permintaan bantuan melalui formulir situs.',
+        ].join('\n'),
+        receipt.alias
+      )
+    : '';
+
+  const mailtoReceiptHref = receipt
+    ? buildHelpMailtoUrl(
+        {
+          referenceId: receipt.referenceId,
+          alias: receipt.alias,
+          topik: receipt.topik,
+          kontak: receipt.kontak,
+          cerita: receiptSummaryMeta?.ceritaLengkap || '',
+          darurat: receipt.darurat,
+          createdAt: receiptSummaryMeta?.createdAt || new Date().toISOString(),
+        },
+        emailNotice?.recipient || DEFAULT_HELP_RECIPIENT_EMAIL
+      )
+    : '';
 
   return (
     <>
@@ -260,14 +428,107 @@ export function RecoveryAndHelpSection({
                 <span className="relative z-10">Buka Chat Konsultasi Daring</span>
               </button>
             </div>
+
+            {/* Privacy-safe Case Status Lookup Card */}
+            <div className="liquid-glass mt-4 rounded-2xl p-5">
+              <div className="font-mono-label text-[10.5px] font-bold uppercase tracking-[0.06em] text-[#7a3fb8]">
+                LACAK PROGRES · TANPA DATA PRIBADI
+              </div>
+              <p className="mb-1 mt-1 text-sm font-semibold text-[#141414]">
+                Cek status kode rujukan Anda
+              </p>
+              <p className="mb-3 mt-0 text-[13px] leading-relaxed text-[#3d3444]">
+                Masukkan kode rujukan (misal <span className="font-mono-label font-semibold text-[#6b2ea8]">ADV-7A4C2B</span>).
+                Halaman ini hanya menampilkan tahap penanganan tanpa kontak atau cerita Anda.
+              </p>
+              <form
+                onSubmit={handleLookupStatus}
+                className="flex flex-wrap items-center gap-2"
+              >
+                <label className="sr-only" htmlFor="lookup-ref-input">
+                  Kode rujukan bantuan
+                </label>
+                <input
+                  id="lookup-ref-input"
+                  type="text"
+                  autoComplete="off"
+                  value={lookupCode}
+                  onChange={(e) => {
+                    setLookupCode(e.target.value.toUpperCase());
+                    if (lookupError) setLookupError(null);
+                  }}
+                  placeholder="ADV-XXXXXX"
+                  className="liquid-input font-mono-label min-h-[42px] min-w-[160px] flex-1 rounded-full px-4 py-2 text-xs font-bold uppercase tracking-[0.06em] text-[#141414] placeholder:font-normal placeholder:normal-case placeholder:tracking-normal"
+                />
+                <button
+                  type="submit"
+                  disabled={lookupLoading}
+                  className="btn-3d-glass-lavender inline-flex min-h-[42px] cursor-pointer items-center justify-center rounded-full px-4 text-xs font-bold text-[#2b1047] disabled:opacity-60"
+                >
+                  <span className="relative z-10">
+                    {lookupLoading ? 'Memeriksa...' : 'Cek Status'}
+                  </span>
+                </button>
+              </form>
+
+              {lookupError && (
+                <p
+                  role="alert"
+                  className="mb-0 mt-3 rounded-xl border border-[#b4232a]/30 bg-[#fdf2f2] px-3 py-2 text-xs text-[#8a1a20]"
+                >
+                  {lookupError}
+                </p>
+              )}
+
+              {lookupResult && (
+                <div
+                  role="status"
+                  data-testid="case-status-result"
+                  className="mt-3.5 space-y-2.5 rounded-xl border border-[#c391ec]/55 bg-white/75 p-3.5 text-xs text-[#141414]"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono-label font-bold text-[#7a3fb8]">
+                      {lookupResult.referenceId}
+                    </span>
+                    <span className="font-semibold text-[#3d3444]">
+                      {lookupResult.topik} ·{' '}
+                      {lookupResult.darurat ? 'Prioritas Darurat' : 'Reguler'}
+                    </span>
+                  </div>
+                  <p className="m-0 font-semibold text-[#4a1d7c]">
+                    {lookupResult.statusLabel}
+                  </p>
+                  <ol className="m-0 list-none space-y-1.5 p-0">
+                    {lookupResult.timeline.map((step, idx) => (
+                      <li
+                        key={step.label}
+                        className={`flex items-start gap-2 rounded-lg border px-2.5 py-1.5 text-[11.5px] ${
+                          step.done
+                            ? 'border-[#8440c6]/45 bg-[#ead6f8]/65 font-semibold text-[#3b1566]'
+                            : 'border-[#e6dde8] bg-white/60 text-[#5c5363]'
+                        }`}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="font-mono-label shrink-0 font-bold"
+                        >
+                          {step.done ? '✓' : `${idx + 1}.`}
+                        </span>
+                        <span>{step.label}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
+            </div>
           </div>
 
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="liquid-glass grid gap-4 rounded-2xl border-t-4 border-t-[#8440c6]/85 p-6 sm:p-7"
+            className="liquid-glass-form grid gap-4 rounded-2xl border-t-4 border-t-[#8440c6]/80 p-6 sm:p-7"
           >
-            <div className="flex items-center justify-between gap-2 border-b border-white/60 pb-3">
+            <div className="flex items-center justify-between gap-2 border-b border-white/75 pb-3">
               <span className="font-mono-label flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.05em] text-[#7a3fb8]">
                 <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                   <path
@@ -385,9 +646,12 @@ export function RecoveryAndHelpSection({
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
                 type="submit"
-                className="liquid-btn-lav font-display inline-flex min-h-[48px] cursor-pointer items-center gap-2.5 whitespace-nowrap rounded-full px-6 text-[17px] tracking-[0.03em] text-[#141414]"
+                disabled={submitting}
+                className="liquid-btn-lav font-display inline-flex min-h-[48px] cursor-pointer items-center gap-2.5 whitespace-nowrap rounded-full px-6 text-[17px] tracking-[0.03em] text-[#141414] disabled:opacity-60"
               >
-                <span className="relative z-10">Kirim permintaan</span>
+                <span className="relative z-10">
+                  {submitting ? 'Mengirim...' : 'Kirim permintaan'}
+                </span>
                 <svg className="relative z-10 h-4 w-4 shrink-0" aria-hidden="true">
                   <use href="#arr" />
                 </svg>
@@ -416,23 +680,88 @@ export function RecoveryAndHelpSection({
             {receipt && (
               <div
                 role="status"
-                className="space-y-2.5 rounded border border-[#c391ec] bg-[#ead6f8]/65 p-4 text-sm text-[#141414]"
+                data-testid="help-submission-receipt"
+                className="space-y-3 rounded-xl border border-[#c391ec] bg-[#ead6f8]/65 p-4 text-sm text-[#141414]"
               >
                 {receipt.emergencyBanner && (
-                  <p className="m-0 rounded bg-[#b4232a] px-3 py-2 font-semibold text-white">
+                  <p className="m-0 rounded-lg bg-[#b4232a] px-3 py-2 font-semibold text-white">
                     Prioritas darurat: {receipt.emergencyBanner}
                   </p>
                 )}
-                <div className="font-mono-label flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#4d4650]">
-                  <span className="font-bold text-[#7a3fb8]">
-                    Rujukan {receipt.referenceId}
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span>{receipt.alias}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{receipt.topik}</span>
+                <div className="font-mono-label flex flex-wrap items-center justify-between gap-2 text-xs text-[#4d4650]">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span className="font-bold text-[#7a3fb8]">
+                      Rujukan {receipt.referenceId}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span>{receipt.alias}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{receipt.topik}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => void handleCopyRef(receipt.referenceId)}
+                    className="cursor-pointer rounded-full border border-[#8440c6]/35 bg-white/80 px-3 py-1 text-[11px] font-bold text-[#5e2794] transition hover:bg-white"
+                  >
+                    {copiedRef ? 'Kode disalin' : 'Salin kode'}
+                  </button>
                 </div>
                 <p className="m-0 leading-relaxed">{receipt.message}</p>
+                {emailNotice && (
+                  <p
+                    data-testid="email-delivery-note"
+                    className={`m-0 rounded-lg border px-3 py-2 text-xs leading-relaxed ${
+                      emailNotice.status === 'sent'
+                        ? 'border-[#168f46]/35 bg-[#e7faee]/80 text-[#135c31]'
+                        : 'border-[#8440c6]/30 bg-white/75 text-[#3a2055]'
+                    }`}
+                  >
+                    {emailNotice.status === 'sent' ? (
+                      <>
+                        <strong>Email otomatis terkirim</strong> ke posko{' '}
+                        <span className="font-mono-label font-bold">
+                          {emailNotice.recipient}
+                        </span>
+                        .
+                      </>
+                    ) : (
+                      <>
+                        Tujuan email posko:{' '}
+                        <span className="font-mono-label font-bold">
+                          {emailNotice.recipient}
+                        </span>{' '}
+                        (otomatis aktif begitu kredensial SMTP/email di server
+                        diatur; atau klik tombol Email di bawah untuk kirim
+                        langsung sekarang).
+                      </>
+                    )}
+                  </p>
+                )}
+                <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                  <a
+                    href={waReceiptHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#a8f5c4]/80 bg-gradient-to-b from-[#25cc64] via-[#1aa24d] to-[#127f3b] px-4 text-xs font-bold text-white no-underline shadow-[0_8px_18px_-6px_rgba(14,122,55,0.5)] transition hover:brightness-105"
+                  >
+                    <span>Kirim Ringkasan ke WhatsApp Hotline</span>
+                    <svg className="h-3.5 w-3.5 shrink-0" aria-hidden="true">
+                      <use href="#arr" />
+                    </svg>
+                  </a>
+                  <a
+                    href={mailtoReceiptHref}
+                    className="btn-3d-glass-lavender inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 text-xs font-bold text-[#2b1047] no-underline"
+                  >
+                    <span className="relative z-10">Kirim via Email Posko</span>
+                    <svg
+                      className="relative z-10 h-3.5 w-3.5 shrink-0"
+                      aria-hidden="true"
+                    >
+                      <use href="#arr" />
+                    </svg>
+                  </a>
+                </div>
               </div>
             )}
           </form>
