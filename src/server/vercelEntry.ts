@@ -1,5 +1,5 @@
 /// <reference types="node" />
-import { createApiApp } from '../src/server/createApiApp.ts';
+import { createApiApp } from './createApiApp.ts';
 
 const app = createApiApp({ allowRootPrefix: true });
 
