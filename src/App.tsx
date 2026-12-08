@@ -456,8 +456,8 @@ export default function App() {
         <small className="relative z-10 hidden font-medium opacity-95 sm:inline">(Esc 2×)</small>
       </button>
 
-      {/* Sticky 3-Zone Top Bar with luminous Liquid Glass translucency */}
-      <header className="sticky top-0 z-30 border-b border-white/60 bg-[#fdf8f8]/30 shadow-[0_12px_32px_-20px_rgba(110,48,175,0.34),inset_0_1px_0_rgba(255,255,255,0.75)] backdrop-blur-lg backdrop-saturate-[1.75]">
+      {/* Sticky 3-Zone Top Bar with optical crystal Liquid Glass */}
+      <header className="liquid-header sticky top-0 z-30">
         <div className="mx-auto flex min-h-[72px] max-w-[1240px] items-center justify-between gap-4 px-4 sm:px-6 lg:gap-6 lg:px-8">
           {/* Zone 1: Brand mark */}
           <a
@@ -546,7 +546,7 @@ export default function App() {
         {menuOpen && (
           <nav
             aria-label="Navigasi seluler"
-            className="border-t border-white/60 bg-[#fdf8f8]/58 px-4 pb-5 pt-2 backdrop-blur-xl backdrop-saturate-150 lg:hidden"
+            className="border-t border-white/80 bg-white/68 px-4 pb-5 pt-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-2xl backdrop-saturate-[200%] lg:hidden"
           >
             <div className="flex flex-col gap-1">
               {NAV_LINKS.map((link) => (
@@ -585,7 +585,7 @@ export default function App() {
           role="region"
           aria-label="English Quick Guide for Allies and International Supporters"
           data-testid="english-guide-banner"
-          className="relative z-20 border-b border-[#d9c0f0] bg-[#f4e9fc]/88 backdrop-blur-md"
+          className="relative z-20 border-b border-white/80 bg-[#f6ebfe]/72 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-xl backdrop-saturate-[180%]"
         >
           <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-3 px-4 py-2.5 text-xs text-[#26123a] sm:px-6 lg:px-8">
             <p className="m-0 leading-relaxed">

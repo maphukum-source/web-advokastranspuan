@@ -191,13 +191,18 @@ export function SafetyToolkitSection({
           })}
         </div>
 
-        {/* Single-elevation primary Liquid Glass workspace surface */}
+        {/* Single-elevation primary Liquid Glass workspace surface with ambient pastel refraction aura */}
+        <div className="relative">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-x-5 -inset-y-4 -z-10 rounded-3xl bg-[radial-gradient(ellipse_at_16%_28%,rgba(195,145,236,0.42),transparent_56%),radial-gradient(ellipse_at_82%_72%,rgba(242,168,214,0.38),transparent_58%),radial-gradient(ellipse_at_54%_18%,rgba(174,132,236,0.3),transparent_54%)] blur-2xl"
+          />
         <div className="liquid-glass rounded-2xl p-6 sm:p-8">
           {/* TAB 1: Interactive Situation Triage */}
           {activeTab === 'triage' && (
             <div className="space-y-7">
               <div>
-                <p className="mb-3 text-sm font-semibold text-[#3d3444]">
+                <p className="mb-3 text-sm font-semibold text-[#2d2436]">
                   Pilih situasi yang paling mendekati kondisi Anda saat ini:
                 </p>
                 <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
@@ -209,10 +214,10 @@ export function SafetyToolkitSection({
                         type="button"
                         onClick={() => setSelectedScenarioId(scenario.id)}
                         aria-pressed={isSelected}
-                        className={`flex min-h-[68px] cursor-pointer flex-col justify-between rounded-xl border px-4 py-3 text-left backdrop-blur-md transition ${
+                        className={`flex min-h-[68px] cursor-pointer flex-col justify-between rounded-xl border-[1.5px] px-4 py-3 text-left backdrop-blur-md transition ${
                           isSelected
-                            ? 'border-[#8440c6]/60 bg-[#ebd5fa]/65 text-[#141414] shadow-[0_8px_22px_-12px_rgba(122,63,184,0.45),inset_0_1px_0_rgba(255,255,255,0.85)]'
-                            : 'border-white/70 bg-white/42 text-[#3f3744] shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] hover:border-[#b98ee0]/70 hover:bg-white/68'
+                            ? 'border-[#8440c6]/65 bg-[#ebd5fa]/70 text-[#141414] shadow-[0_10px_24px_-12px_rgba(122,63,184,0.48),inset_0_1.5px_1px_rgba(255,255,255,0.92)]'
+                            : 'border-white/85 bg-white/48 text-[#2e2636] shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.88)] hover:border-[#b98ee0]/75 hover:bg-white/74'
                         }`}
                       >
                         <span className="font-mono-label text-[11px] font-bold uppercase tracking-[0.05em] text-[#7a3fb8] tabular-nums">
@@ -241,11 +246,11 @@ export function SafetyToolkitSection({
                       selesai
                     </span>
                   </div>
-                  <p className="mb-5 mt-2.5 max-w-[62ch] text-[15.5px] leading-[1.6] text-[#4d4650]">
+                  <p className="mb-5 mt-2.5 max-w-[62ch] text-[15.5px] leading-[1.6] text-[#352c3d]">
                     {activeScenario.summary}
                   </p>
 
-                  <div className="mb-2 text-xs font-bold uppercase tracking-[0.06em] text-[#4d4650]">
+                  <div className="mb-2 text-xs font-bold uppercase tracking-[0.06em] text-[#352c3d]">
                     Checklist langkah aman (klik untuk menandai)
                   </div>
                   <ul className="m-0 list-none divide-y divide-[#ece4ee] border-y border-[#ece4ee] p-0">
@@ -295,7 +300,7 @@ export function SafetyToolkitSection({
                           <dt className="text-[15px] font-bold text-[#141414]">
                             {law.title}
                           </dt>
-                          <dd className="m-0 mt-1 text-[14px] leading-[1.55] text-[#4d4650]">
+                          <dd className="m-0 mt-1 text-[14px] leading-[1.55] text-[#352c3d]">
                             {law.detail}
                           </dd>
                         </div>
@@ -500,7 +505,7 @@ export function SafetyToolkitSection({
                       Lokal · Tanpa server
                     </span>
                   </div>
-                  <pre className="m-0 max-h-[340px] overflow-auto whitespace-pre-wrap rounded-xl border border-white/75 bg-white/50 p-4 font-mono text-[12.5px] leading-[1.6] text-[#1f1924] backdrop-blur-md">
+                  <pre className="m-0 max-h-[340px] overflow-auto whitespace-pre-wrap rounded-xl border-[1.5px] border-white/85 bg-white/62 p-4 font-mono text-[12.5px] leading-[1.6] text-[#1a1420] shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.9)] backdrop-blur-md">
                     {chronologyPreview}
                   </pre>
                 </div>
@@ -706,6 +711,7 @@ export function SafetyToolkitSection({
               )}
             </div>
           )}
+        </div>
         </div>
       </section>
 

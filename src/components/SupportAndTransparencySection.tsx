@@ -218,7 +218,11 @@ export function SupportAndTransparencySection({
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.02fr_1fr]">
+      <div className="relative grid grid-cols-1 gap-8 lg:grid-cols-[1.02fr_1fr]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-x-5 -inset-y-4 -z-10 rounded-3xl bg-[radial-gradient(ellipse_at_22%_32%,rgba(195,145,236,0.40),transparent_56%),radial-gradient(ellipse_at_78%_28%,rgba(242,168,214,0.38),transparent_56%),radial-gradient(ellipse_at_54%_82%,rgba(167,118,228,0.32),transparent_58%)] blur-2xl"
+        />
         {/* Left: 2026 Fund Allocation + Official Partner Network */}
         <div className="flex flex-col gap-6">
           <div className="liquid-glass rounded-2xl p-6 sm:p-7">
@@ -253,7 +257,7 @@ export function SupportAndTransparencySection({
                       style={{ width: `${item.percent}%` }}
                     />
                   </div>
-                  <p className="mb-0 mt-1 text-[13px] leading-snug text-[#4d4650]">
+                  <p className="mb-0 mt-1 text-[13px] leading-snug text-[#352c3d]">
                     {lang === 'en' ? item.detailEn : item.detailId}
                   </p>
                 </div>
@@ -271,12 +275,12 @@ export function SupportAndTransparencySection({
               {OFFICIAL_PARTNERS.map((partner) => (
                 <li
                   key={partner.name}
-                  className="rounded-xl border border-white/75 bg-white/55 px-4 py-3"
+                  className="rounded-xl border-[1.5px] border-white/88 bg-white/58 px-4 py-3 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.92),0_8px_18px_-12px_rgba(68,28,120,0.2)]"
                 >
                   <div className="text-[14px] font-bold text-[#141414]">
                     {partner.name}
                   </div>
-                  <div className="mt-0.5 text-[12.5px] leading-snug text-[#4d4650]">
+                  <div className="mt-0.5 text-[12.5px] leading-snug text-[#352c3d]">
                     {partner.role}
                   </div>
                 </li>
@@ -487,7 +491,7 @@ export function SupportAndTransparencySection({
                 {recentPledges.slice(0, 3).map((item) => (
                   <li
                     key={item.id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white/55 px-3 py-1.5"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/85 bg-white/60 px-3 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]"
                   >
                     <span>
                       <strong className="text-[#141414]">{item.donorAlias}</strong> ·{' '}

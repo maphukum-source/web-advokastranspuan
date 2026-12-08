@@ -124,7 +124,7 @@ function EduCard({
       <h3 className="relative z-10 m-0 text-[19px] font-bold text-[#141414]">
         {item.title}
       </h3>
-      <p className="relative z-10 m-0 flex-1 text-[15px] leading-[1.55] text-[#4d4650]">
+      <p className="relative z-10 m-0 flex-1 text-[15px] leading-[1.55] text-[#2f2737]">
         {item.summary}
       </p>
       {item.actionType === 'faq' ? (
@@ -235,21 +235,21 @@ function StoryCard({
       )}
 
       <div className="relative z-10 flex flex-1 flex-col gap-2.5 p-6">
-        <div className="font-mono-label flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] font-bold uppercase tracking-[0.03em] text-[#7a3fb8]">
+        <div className="font-mono-label flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] font-bold uppercase tracking-[0.03em] text-[#6b2ea8]">
           <span>{story.category}</span>
           <span aria-hidden="true">·</span>
-          <span className="font-normal normal-case tracking-normal text-[#4d4650]">
+          <span className="font-normal normal-case tracking-normal text-[#352c3d]">
             {story.readingTime}
           </span>
           <span aria-hidden="true">·</span>
-          <span className="font-normal normal-case tracking-normal text-[#4d4650] tabular-nums">
+          <span className="font-normal normal-case tracking-normal text-[#352c3d] tabular-nums">
             {totalIllustrations} ilustrasi
           </span>
         </div>
         <h3 className="m-0 text-[21px] font-bold leading-[1.25] text-[#141414]">
           “{story.title}”
         </h3>
-        <p className="m-0 flex-1 text-[15px] leading-[1.58] text-[#3a333e]">
+        <p className="m-0 flex-1 text-[15px] leading-[1.58] text-[#2c2433]">
           {story.excerpt}
         </p>
         <button
@@ -418,7 +418,7 @@ export function EducationAndStoriesSection({
                 Edukasi &amp; informasi
               </h2>
             </div>
-            <p className="m-0 max-w-[46ch] text-[15.5px] leading-[1.55] text-[#4d4650]">
+            <p className="m-0 max-w-[46ch] text-[15.5px] leading-[1.55] text-[#2f2737]">
               Panduan, artikel, dan sumber terpercaya seputar hak, perlindungan, dan
               langkah aman saat menghadapi masalah hukum.
             </p>
@@ -484,11 +484,11 @@ export function EducationAndStoriesSection({
                     Tahu Hakmu · Hak Dasar Pemeriksaan
                   </span>
                 </div>
-                <span className="font-mono-label text-[11px] text-[#b9afc2] tabular-nums">
+                <span className="font-mono-label text-[11px] font-medium text-[#ebe2f3] tabular-nums">
                   112 / 0821-3719-2562
                 </span>
               </div>
-              <ol className="m-0 list-none divide-y divide-white/10 p-0">
+              <ol className="m-0 list-none divide-y divide-white/18 p-0">
                 {POCKET_CARD_RIGHTS.map((right, idx) => (
                   <li
                     key={right}

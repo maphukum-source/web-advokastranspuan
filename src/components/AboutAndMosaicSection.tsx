@@ -123,7 +123,7 @@ export function AboutAndMosaicSection({
               mengalami kekerasan, diskriminasi, atau masalah hukum, dengan fokus
               pada transpuan dan kelompok rentan lainnya.
             </p>
-            <p className="liquid-glass mb-5 rounded-xl px-4 py-3.5 text-[14.5px] leading-[1.55] text-[#3a3140]">
+            <p className="liquid-glass mb-5 rounded-2xl px-4 py-3.5 text-[14.5px] leading-[1.55] text-[#2d2436]">
               Berlandaskan hak setiap orang atas pengakuan, perlindungan, dan
               perlakuan yang sama di hadapan hukum (UUD 1945 Pasal 28D ayat 1).
               Seluruh konseling bersifat rahasia dan ditangani tenaga terlatih.
@@ -157,15 +157,20 @@ export function AboutAndMosaicSection({
       {/* Editorial Mosaic — Interactive Galeri Karya Transpuan & Lelang Amal */}
       <div
         id="galeri-karya"
-        className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8"
+        className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8"
       >
+        {/* Soft pastel watercolor refraction aura behind the crystal mosaic tiles */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-x-4 -inset-y-4 -z-10 rounded-3xl bg-[radial-gradient(ellipse_at_24%_30%,rgba(195,145,236,0.44),transparent_56%),radial-gradient(ellipse_at_68%_24%,rgba(242,168,214,0.42),transparent_58%),radial-gradient(ellipse_at_78%_80%,rgba(148,96,214,0.34),transparent_58%)] blur-2xl"
+        />
         <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-[0.68fr_1fr]">
           {/* Portal 1: Galeri Lukisan Karya Para J.E.L.I.T.A (Hugging Hands Painting) */}
           <button
             type="button"
             onClick={(ev) => handleTileOpen('lukisan', undefined, ev)}
             aria-label="Buka Galeri Lukisan Karya Para J.E.L.I.T.A dan Lelang Amal Yayasan Transpuan Yogyakarta"
-            className="group relative min-h-[280px] w-full cursor-pointer overflow-hidden bg-[#ead6f8] p-0 text-left transition-transform duration-200 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7a3fb8] lg:min-h-[340px]"
+            className="group relative min-h-[280px] w-full cursor-pointer overflow-hidden rounded-2xl border-[1.5px] border-white/85 bg-[#ead6f8] p-0 text-left shadow-[0_22px_50px_-20px_rgba(62,22,114,0.36),inset_0_1.5px_1px_rgba(255,255,255,0.9)] transition-transform duration-200 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7a3fb8] lg:min-h-[340px]"
           >
             <img
               src={ASSETS.mosaicHands}
@@ -173,14 +178,14 @@ export function AboutAndMosaicSection({
               referrerPolicy="no-referrer"
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
             />
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#120d18]/92 via-[#120d18]/58 to-transparent px-5 pb-5 pt-16 text-white">
-              <div className="font-mono-label text-[10.5px] font-semibold tracking-[0.07em] text-[#e8cbff]">
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#120d18]/94 via-[#120d18]/66 to-transparent px-5 pb-5 pt-16 text-white backdrop-blur-[1.5px]">
+              <div className="font-mono-label text-[10.5px] font-semibold tracking-[0.07em] text-[#ecd2ff]">
                 GALERI LUKISAN · LELANG AMAL
               </div>
               <div className="font-display mt-1 text-[clamp(22px,2.2vw,30px)] leading-[1.0] text-white group-hover:underline group-hover:decoration-2">
                 Karya Para J.E.L.I.T.A ↗
               </div>
-              <p className="mt-1.5 mb-0 text-[12.5px] leading-snug text-[#e6dced]">
+              <p className="mt-1.5 mb-0 text-[12.5px] leading-snug text-[#efe7f5]">
                 Hasil donasi lelang untuk {AUCTION_BENEFICIARY}
               </p>
             </div>
@@ -190,7 +195,7 @@ export function AboutAndMosaicSection({
             <div className="grid min-h-[164px] grid-cols-1 gap-3.5 sm:grid-cols-[1.22fr_1.32fr_1.48fr]">
               <a
                 href="#edukasi"
-                className="group flex items-center bg-[#d6a8f2] px-5 py-5 text-[#141414] transition-transform duration-200 hover:-translate-y-1"
+                className="liquid-tile-lav group flex items-center rounded-2xl px-5 py-5 text-[#141414] transition-transform duration-200 hover:-translate-y-1"
               >
                 <span className="font-display text-[clamp(22px,2.15vw,30px)] leading-[0.98] group-hover:underline group-hover:decoration-[3px]">
                   Edukasi
@@ -200,7 +205,7 @@ export function AboutAndMosaicSection({
               </a>
               <a
                 href="#cerita"
-                className="group flex items-center bg-[#f1e2f3] px-5 py-5 text-[#141414] transition-transform duration-200 hover:-translate-y-1"
+                className="liquid-tile-rose group flex items-center rounded-2xl px-5 py-5 text-[#141414] transition-transform duration-200 hover:-translate-y-1"
               >
                 <span className="font-display text-[clamp(22px,2.15vw,30px)] leading-[0.98] group-hover:underline group-hover:decoration-[3px]">
                   Cerita
@@ -220,7 +225,7 @@ export function AboutAndMosaicSection({
                   )
                 }
                 aria-label="Buka Galeri Seni Abstrak dan Puisi: Senja yang Tidak Pernah Padam untuk lelang amal"
-                className="group relative min-h-[164px] w-full cursor-pointer overflow-hidden bg-[#d9aef2] p-0 text-left transition-transform duration-200 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7a3fb8]"
+                className="group relative min-h-[164px] w-full cursor-pointer overflow-hidden rounded-2xl border-[1.5px] border-white/85 bg-[#d9aef2] p-0 text-left shadow-[0_20px_44px_-18px_rgba(62,22,114,0.34),inset_0_1.5px_1px_rgba(255,255,255,0.88)] transition-transform duration-200 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7a3fb8]"
               >
                 <img
                   src={MOSAIC_POEM_TILES.senja.image}
@@ -228,7 +233,7 @@ export function AboutAndMosaicSection({
                   referrerPolicy="no-referrer"
                   className="h-full w-full scale-[1.42] object-cover object-center transition-transform duration-500 group-hover:scale-[1.48]"
                 />
-                <div className="absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-[#160e20]/88 via-[#160e20]/48 to-[#160e20]/28 p-4 text-white">
+                <div className="absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-[#160e20]/90 via-[#160e20]/52 to-[#160e20]/30 p-4 text-white backdrop-blur-[1px]">
                   <span className="font-mono-label text-[9.5px] font-semibold tracking-[0.06em] text-[#f2dbff]">
                     {MOSAIC_POEM_TILES.senja.kicker}
                   </span>
@@ -238,7 +243,7 @@ export function AboutAndMosaicSection({
                       <br />
                       {MOSAIC_POEM_TILES.senja.lines[1]}
                     </p>
-                    <span className="mt-1.5 inline-block text-[11px] font-bold uppercase tracking-[0.04em] text-[#e5c2ff] group-hover:underline">
+                    <span className="mt-1.5 inline-block text-[11px] font-bold uppercase tracking-[0.04em] text-[#ecd2ff] group-hover:underline">
                       {MOSAIC_POEM_TILES.senja.ctaLabel}
                     </span>
                   </div>
@@ -258,7 +263,7 @@ export function AboutAndMosaicSection({
                   )
                 }
                 aria-label="Buka Galeri Seni Abstrak dan Puisi: Akar, Cahaya, dan Ruang Pulang untuk lelang amal"
-                className="group relative min-h-[168px] w-full cursor-pointer overflow-hidden bg-[#4d2678] p-0 text-left transition-transform duration-200 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7a3fb8]"
+                className="group relative min-h-[168px] w-full cursor-pointer overflow-hidden rounded-2xl border-[1.5px] border-white/85 bg-[#4d2678] p-0 text-left shadow-[0_20px_44px_-18px_rgba(62,22,114,0.34),inset_0_1.5px_1px_rgba(255,255,255,0.88)] transition-transform duration-200 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7a3fb8]"
               >
                 <img
                   src={MOSAIC_POEM_TILES.akar.image}
@@ -266,8 +271,8 @@ export function AboutAndMosaicSection({
                   referrerPolicy="no-referrer"
                   className="h-full w-full scale-[1.34] object-cover object-center transition-transform duration-500 group-hover:scale-[1.4]"
                 />
-                <div className="absolute inset-0 flex flex-col justify-between bg-gradient-to-r from-[#140b20]/86 via-[#140b20]/54 to-[#140b20]/26 p-5 text-white">
-                  <span className="font-mono-label text-[10px] font-semibold tracking-[0.07em] text-[#e7c5ff]">
+                <div className="absolute inset-0 flex flex-col justify-between bg-gradient-to-r from-[#140b20]/88 via-[#140b20]/56 to-[#140b20]/28 p-5 text-white backdrop-blur-[1px]">
+                  <span className="font-mono-label text-[10px] font-semibold tracking-[0.07em] text-[#ecd2ff]">
                     {MOSAIC_POEM_TILES.akar.kicker}
                   </span>
                   <div className="max-w-[38ch]">
@@ -276,7 +281,7 @@ export function AboutAndMosaicSection({
                       <br />
                       {MOSAIC_POEM_TILES.akar.lines[1]}
                     </p>
-                    <span className="mt-2 inline-block text-[11.5px] font-bold uppercase tracking-[0.04em] text-[#e5c2ff] group-hover:underline">
+                    <span className="mt-2 inline-block text-[11.5px] font-bold uppercase tracking-[0.04em] text-[#ecd2ff] group-hover:underline">
                       {MOSAIC_POEM_TILES.akar.ctaLabel}
                     </span>
                   </div>
@@ -285,7 +290,7 @@ export function AboutAndMosaicSection({
 
               <a
                 href="#kegiatan"
-                className="group flex items-center bg-[#0d0c0e] px-5 py-5 text-white transition-transform duration-200 hover:-translate-y-1"
+                className="liquid-glass-dark group flex items-center rounded-2xl px-5 py-5 text-white transition-transform duration-200 hover:-translate-y-1"
               >
                 <span className="font-display text-[clamp(22px,2.15vw,30px)] leading-[0.98] group-hover:underline group-hover:decoration-[3px]">
                   Penyuluhan
@@ -298,7 +303,7 @@ export function AboutAndMosaicSection({
         </div>
 
         {/* Quiet Curatorial Caption beneath the Mosaic */}
-        <p className="mt-3 mb-0 flex flex-wrap items-center justify-between gap-2 text-[13px] text-[#554c5d]">
+        <p className="mt-3 mb-0 flex flex-wrap items-center justify-between gap-2 text-[13px] text-[#3a3140]">
           <span>
             Klik kotak lukisan atau seni abstrak berpuisi di atas untuk membuka{' '}
             <strong className="font-semibold text-[#141414]">
@@ -312,9 +317,9 @@ export function AboutAndMosaicSection({
         </p>
       </div>
 
-      {/* Emergency SOS Banner */}
+      {/* Emergency SOS Banner — Smoked Obsidian-Ruby Liquid Glass */}
       <div className="mx-auto mt-8 max-w-[1240px] px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center rounded-md border-l-[6px] border-l-[#d93848] bg-[#1a1420] text-[#f7f2fa] shadow-[0_14px_34px_-18px_rgba(20,10,30,0.55)] md:grid-cols-[0.95fr_1.85fr]">
+        <div className="liquid-sos-glass grid grid-cols-1 items-center rounded-2xl text-[#f7f2fa] md:grid-cols-[0.95fr_1.85fr]">
           <div className="relative px-7 py-6">
             <div className="font-mono-label mb-2 flex items-center gap-2 text-[11px] font-bold tracking-[0.08em] text-[#ff8f99]">
               <span

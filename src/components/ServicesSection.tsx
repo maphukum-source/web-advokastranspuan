@@ -42,8 +42,8 @@ export function ServicesSection({ onSelectTopic }: ServicesSectionProps) {
       className={`svc-ribbon py-7 sm:py-9 ${inView ? 'anim-go' : ''}`}
     >
       <ButterflyRibbonLayer />
-      <div className="relative z-10 mx-auto grid max-w-[1240px] grid-cols-1 gap-y-6 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-[0.9fr_repeat(4,1fr)] lg:gap-y-0 lg:px-8">
-        <div className="relative pr-6 sm:col-span-2 lg:col-span-1 lg:py-2">
+      <div className="relative z-10 mx-auto grid max-w-[1240px] grid-cols-1 gap-4 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-[0.82fr_repeat(4,1fr)] lg:items-stretch lg:px-8">
+        <div className="relative flex flex-col justify-center pr-4 sm:col-span-2 lg:col-span-1 lg:py-2">
           <FairyDustCanvas
             className="absolute -inset-6 h-[calc(100%+48px)] w-[calc(100%+48px)]"
             colors={['255,255,255', '245,230,255', '230,200,255', '255,220,245']}
@@ -62,7 +62,7 @@ export function ServicesSection({ onSelectTopic }: ServicesSectionProps) {
         {SERVICES.map((svc, idx) => (
           <div
             key={svc.number}
-            className="group flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1 lg:border-l-[1.5px] lg:border-[#141414]/22 lg:px-6 lg:py-2"
+            className="liquid-glass-ribbon group flex flex-col justify-between rounded-2xl p-5 sm:p-5 lg:px-5 lg:py-5"
           >
             <div>
               <div
@@ -77,7 +77,7 @@ export function ServicesSection({ onSelectTopic }: ServicesSectionProps) {
                 />
               </div>
               <h3
-                className="font-display mb-2 mt-2.5 text-[clamp(22px,2vw,28px)] leading-[0.96] text-[#141414]"
+                className="font-display mb-2 mt-2.5 text-[clamp(21px,1.9vw,26px)] leading-[0.98] text-[#141414]"
                 aria-label={svc.title}
               >
                 <AnimatedChars
@@ -87,7 +87,7 @@ export function ServicesSection({ onSelectTopic }: ServicesSectionProps) {
                   seed={30 + idx}
                 />
               </h3>
-              <p className="mb-2.5 max-w-[23ch] text-[14.5px] leading-[1.4] text-[#2b2030]">
+              <p className="mb-3 max-w-[24ch] text-[14.5px] leading-[1.45] text-[#241b2c]">
                 {svc.description}
               </p>
             </div>

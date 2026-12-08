@@ -246,9 +246,13 @@ export function RecoveryAndHelpSection({
       {/* Penyuluhan & Pemulihan (Dark Band) */}
       <section
         id="kegiatan"
-        className="dark-edge mt-8 bg-[#0d0c0e] py-14 text-[#f4eef6] sm:py-18 lg:py-20"
+        className="dark-edge relative mt-8 overflow-hidden bg-[#0d0c0e] py-14 text-[#f4eef6] sm:py-18 lg:py-20"
       >
-        <div className="mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_76%_48%,rgba(195,145,236,0.26),transparent_54%),radial-gradient(ellipse_at_24%_30%,rgba(242,150,210,0.14),transparent_52%)]"
+        />
+        <div className="relative z-10 mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
             <div className="font-mono-label text-[#c391ec]">
               PENYULUHAN &amp; PEMULIHAN
@@ -290,8 +294,9 @@ export function RecoveryAndHelpSection({
             </button>
           </div>
 
+          <div className="liquid-glass-dark mx-auto w-full max-w-[540px] rounded-3xl p-4 sm:p-6 lg:ml-auto lg:mr-0">
           <svg
-            className="mx-auto w-full max-w-[520px] lg:ml-auto lg:mr-0"
+            className="mx-auto w-full"
             viewBox="0 0 400 300"
             role="img"
             aria-label="Ilustrasi cat air tangan-tangan terangkat bersama di bawah hati yang bercahaya"
@@ -367,6 +372,7 @@ export function RecoveryAndHelpSection({
               </g>
             </g>
           </svg>
+          </div>
         </div>
       </section>
 
@@ -375,7 +381,12 @@ export function RecoveryAndHelpSection({
         id="bantuan"
         className="mx-auto max-w-[1240px] px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20"
       >
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.1fr]">
+        <div className="relative grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.1fr]">
+          {/* Soft pastel watercolor refraction aura behind the crystal help form & lookup cards */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-x-5 -inset-y-4 -z-10 rounded-3xl bg-[radial-gradient(ellipse_at_74%_36%,rgba(195,145,236,0.44),transparent_56%),radial-gradient(ellipse_at_68%_78%,rgba(242,168,214,0.40),transparent_58%),radial-gradient(ellipse_at_22%_72%,rgba(167,118,228,0.34),transparent_56%)] blur-2xl"
+          />
           <div>
             <div className="font-mono-label text-[#141414]">
               AJUKAN BANTUAN
@@ -408,7 +419,7 @@ export function RecoveryAndHelpSection({
               <p className="m-0 text-sm font-semibold text-[#141414]">
                 Ingin bertanya cepat lebih dulu?
               </p>
-              <p className="mb-3.5 mt-1 text-[13.5px] leading-relaxed text-[#3d3444]">
+              <p className="mb-3.5 mt-1 text-[13.5px] leading-relaxed text-[#32293a]">
                 Tanyakan hak hukum, langkah menyimpan bukti, pencegahan kekerasan,
                 atau layanan situs ini melalui chat Konsultasi Daring.
               </p>
@@ -437,7 +448,7 @@ export function RecoveryAndHelpSection({
               <p className="mb-1 mt-1 text-sm font-semibold text-[#141414]">
                 Cek status kode rujukan Anda
               </p>
-              <p className="mb-3 mt-0 text-[13px] leading-relaxed text-[#3d3444]">
+              <p className="mb-3 mt-0 text-[13px] leading-relaxed text-[#32293a]">
                 Masukkan kode rujukan (misal <span className="font-mono-label font-semibold text-[#6b2ea8]">ADV-7A4C2B</span>).
                 Halaman ini hanya menampilkan tahap penanganan tanpa kontak atau cerita Anda.
               </p>
@@ -785,33 +796,39 @@ export function RecoveryAndHelpSection({
           </div>
         </div>
 
-        <div className="liquid-glass divide-y divide-white/60 rounded-2xl px-6 py-2 sm:px-7">
-          {FAQ_ITEMS.map((item, idx) => {
-            const isOpen = openFaqIdx === idx;
-            return (
-              <div key={item.question} className="py-1">
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                  className="flex min-h-[52px] w-full cursor-pointer items-center justify-between gap-4 border-0 bg-transparent py-3.5 text-left text-[17px] font-semibold text-[#141414] transition-colors hover:text-[#7a3fb8]"
-                >
-                  <span>{item.question}</span>
-                  <span
-                    className="shrink-0 text-2xl font-normal leading-none text-[#7a3fb8]"
-                    aria-hidden="true"
+        <div className="relative">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-x-4 -inset-y-3 -z-10 rounded-3xl bg-[radial-gradient(ellipse_at_25%_40%,rgba(195,145,236,0.36),transparent_58%),radial-gradient(ellipse_at_78%_60%,rgba(242,168,214,0.32),transparent_58%)] blur-2xl"
+          />
+          <div className="liquid-glass divide-y divide-white/70 rounded-2xl px-6 py-2 sm:px-7">
+            {FAQ_ITEMS.map((item, idx) => {
+              const isOpen = openFaqIdx === idx;
+              return (
+                <div key={item.question} className="py-1">
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
+                    className="flex min-h-[52px] w-full cursor-pointer items-center justify-between gap-4 border-0 bg-transparent py-3.5 text-left text-[17px] font-semibold text-[#141414] transition-colors hover:text-[#7a3fb8]"
                   >
-                    {isOpen ? '–' : '+'}
-                  </span>
-                </button>
-                {isOpen && (
-                  <p className="m-0 max-w-[72ch] pb-4 text-[15.5px] leading-[1.6] text-[#3a3140]">
-                    {item.answer}
-                  </p>
-                )}
-              </div>
-            );
-          })}
+                    <span>{item.question}</span>
+                    <span
+                      className="shrink-0 text-2xl font-normal leading-none text-[#7a3fb8]"
+                      aria-hidden="true"
+                    >
+                      {isOpen ? '–' : '+'}
+                    </span>
+                  </button>
+                  {isOpen && (
+                    <p className="m-0 max-w-[72ch] pb-4 text-[15.5px] leading-[1.6] text-[#2f2737]">
+                      {item.answer}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
     </>
