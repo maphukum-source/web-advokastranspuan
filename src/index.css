@@ -997,26 +997,32 @@ h2.font-display.text-white,
 .liquid-header {
   background:
     linear-gradient(
-      115deg,
-      rgba(255, 255, 255, 0.42) 0%,
-      rgba(255, 255, 255, 0.08) 38%,
-      rgba(255, 255, 255, 0.34) 52%,
-      rgba(255, 255, 255, 0.06) 72%,
-      rgba(246, 232, 255, 0.28) 100%
+      112deg,
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(255, 255, 255, 0.03) 34%,
+      rgba(255, 255, 255, 0.22) 50%,
+      rgba(255, 255, 255, 0.02) 70%,
+      rgba(246, 230, 255, 0.16) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.7) 0%,
-      rgba(252, 245, 255, 0.58) 100%
+      rgba(255, 255, 255, 0.24) 0%,
+      rgba(252, 244, 255, 0.14) 100%
     );
-  -webkit-backdrop-filter: blur(22px) saturate(205%) brightness(1.04);
-  backdrop-filter: blur(22px) saturate(205%) brightness(1.04);
-  border-bottom: 1.5px solid rgba(255, 255, 255, 0.84);
+  -webkit-backdrop-filter: blur(18px) saturate(215%) brightness(1.06);
+  backdrop-filter: blur(18px) saturate(215%) brightness(1.06);
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.78);
   box-shadow:
-    0 14px 36px -20px rgba(74, 29, 124, 0.32),
-    0 2px 8px -4px rgba(122, 63, 184, 0.14),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
-    inset 0 -1px 0 rgba(186, 134, 238, 0.24);
+    0 12px 32px -18px rgba(74, 29, 124, 0.28),
+    0 2px 10px -4px rgba(122, 63, 184, 0.12),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(186, 134, 238, 0.28);
+}
+
+.liquid-header a {
+  text-shadow:
+    0 1px 10px rgba(255, 255, 255, 0.9),
+    0 0 2px rgba(255, 255, 255, 0.7);
 }
 
 .liquid-glass {
@@ -1053,30 +1059,34 @@ h2.font-display.text-white,
     inset -2px 0 8px rgba(243, 160, 209, 0.2);
 }
 
-/* Frosted crystal card over vivid animated watercolor ribbons (Services section) */
+/* Crystal-transparent optical glass cards over vivid animated watercolor ribbons (Services section) */
 .liquid-glass-ribbon {
   background:
     linear-gradient(
       132deg,
-      rgba(255, 255, 255, 0.54) 0%,
-      rgba(255, 255, 255, 0.12) 32%,
-      rgba(255, 255, 255, 0) 52%,
-      rgba(255, 240, 255, 0.28) 100%
+      rgba(255, 255, 255, 0.32) 0%,
+      rgba(255, 255, 255, 0.04) 30%,
+      rgba(255, 255, 255, 0) 48%,
+      rgba(255, 255, 255, 0.16) 58%,
+      rgba(255, 255, 255, 0) 72%,
+      rgba(255, 236, 255, 0.18) 100%
     ),
     linear-gradient(
       165deg,
-      rgba(255, 255, 255, 0.58) 0%,
-      rgba(253, 246, 255, 0.42) 55%,
-      rgba(246, 230, 254, 0.50) 100%
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(252, 242, 255, 0.10) 55%,
+      rgba(246, 224, 255, 0.18) 100%
     );
-  -webkit-backdrop-filter: blur(20px) saturate(195%) brightness(1.05);
-  backdrop-filter: blur(20px) saturate(195%) brightness(1.05);
-  border: 1.5px solid rgba(255, 255, 255, 0.86);
-  border-bottom-color: rgba(164, 108, 224, 0.42);
+  -webkit-backdrop-filter: blur(14px) saturate(200%) brightness(1.08);
+  backdrop-filter: blur(14px) saturate(200%) brightness(1.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  border-bottom-color: rgba(255, 255, 255, 0.56);
   box-shadow:
-    0 18px 38px -16px rgba(56, 18, 98, 0.28),
+    0 18px 36px -14px rgba(56, 18, 98, 0.34),
+    0 4px 12px -4px rgba(96, 36, 158, 0.18),
     inset 0 2px 2px rgba(255, 255, 255, 0.96),
-    inset 0 -2px 8px rgba(140, 74, 210, 0.16);
+    inset 0 -3px 10px rgba(255, 255, 255, 0.24),
+    inset 2px 0 8px rgba(255, 255, 255, 0.22);
   transition:
     transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
     background 0.22s ease,
@@ -1084,27 +1094,35 @@ h2.font-display.text-white,
     box-shadow 0.22s ease;
 }
 
+.liquid-glass-ribbon h3,
+.liquid-glass-ribbon p {
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.65);
+}
+
 .liquid-glass-ribbon:hover {
-  transform: translateY(-4px);
+  transform: translateY(-5px);
   border-color: rgba(255, 255, 255, 0.98);
   background:
     linear-gradient(
       132deg,
-      rgba(255, 255, 255, 0.68) 0%,
-      rgba(255, 255, 255, 0.2) 34%,
-      rgba(255, 255, 255, 0) 54%,
-      rgba(255, 242, 255, 0.36) 100%
+      rgba(255, 255, 255, 0.42) 0%,
+      rgba(255, 255, 255, 0.08) 32%,
+      rgba(255, 255, 255, 0) 50%,
+      rgba(255, 255, 255, 0.22) 60%,
+      rgba(255, 255, 255, 0) 74%,
+      rgba(255, 240, 255, 0.24) 100%
     ),
     linear-gradient(
       165deg,
-      rgba(255, 255, 255, 0.72) 0%,
-      rgba(253, 246, 255, 0.54) 55%,
-      rgba(246, 232, 255, 0.62) 100%
+      rgba(255, 255, 255, 0.32) 0%,
+      rgba(252, 242, 255, 0.18) 55%,
+      rgba(246, 228, 255, 0.26) 100%
     );
   box-shadow:
-    0 24px 48px -14px rgba(68, 22, 122, 0.36),
+    0 26px 50px -14px rgba(56, 18, 98, 0.42),
+    0 8px 18px -6px rgba(96, 36, 158, 0.22),
     inset 0 2px 2px rgba(255, 255, 255, 1),
-    inset 0 -3px 10px rgba(140, 74, 210, 0.24);
+    inset 0 -3px 12px rgba(255, 255, 255, 0.34);
 }
 
 /* Tinted crystalline glass mosaic tiles (About / Galeri Karya) */
@@ -1278,85 +1296,155 @@ h2.font-display.text-white,
 .liquid-btn-lav {
   background: linear-gradient(
     180deg,
-    rgba(210, 164, 248, 0.68) 0%,
-    rgba(186, 128, 238, 0.5) 52%,
-    rgba(165, 102, 226, 0.64) 100%
+    rgba(220, 178, 252, 0.84) 0%,
+    rgba(192, 134, 242, 0.7) 52%,
+    rgba(164, 98, 226, 0.82) 100%
   );
-  -webkit-backdrop-filter: blur(14px) saturate(185%);
-  backdrop-filter: blur(14px) saturate(185%);
-  border: 1px solid rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(16px) saturate(200%);
+  backdrop-filter: blur(16px) saturate(200%);
+  border: 1.5px solid rgba(255, 255, 255, 0.86);
+  border-bottom-color: rgba(114, 52, 186, 0.72);
+  transform: perspective(600px) translateY(-1.5px) rotateX(5deg);
+  transform-style: preserve-3d;
   box-shadow:
-    0 10px 26px -10px rgba(122, 63, 184, 0.45),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.78),
-    inset 0 -1px 1px rgba(122, 63, 184, 0.2);
+    inset 0 2px 2px rgba(255, 255, 255, 0.88),
+    inset 0 6px 12px rgba(255, 255, 255, 0.28),
+    inset 0 -3px 6px rgba(132, 64, 198, 0.28),
+    /* Physical 3D extruded amethyst crystal thickness (5px depth) */
+    0 1px 0 rgba(154, 90, 218, 0.9),
+    0 2px 0 rgba(134, 70, 198, 0.92),
+    0 3px 0 rgba(114, 52, 180, 0.94),
+    0 4px 0 rgba(94, 38, 158, 0.95),
+    0 5px 0 rgba(244, 228, 255, 0.42),
+    /* Lifted floating contact shadow */
+    0 11px 18px -4px rgba(84, 28, 148, 0.44),
+    0 18px 30px -8px rgba(132, 64, 198, 0.34);
 }
 .liquid-btn-lav::before {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0) 100%);
 }
 .liquid-btn-lav:hover {
-  transform: translateY(-1px);
+  transform: perspective(600px) translateY(-4px) scale(1.025) rotateX(7deg);
   background: linear-gradient(
     180deg,
-    rgba(214, 170, 250, 0.8) 0%,
-    rgba(190, 134, 240, 0.66) 52%,
-    rgba(170, 108, 230, 0.78) 100%
+    rgba(226, 188, 254, 0.92) 0%,
+    rgba(198, 142, 246, 0.8) 52%,
+    rgba(170, 106, 232, 0.9) 100%
   );
+  border-color: rgba(255, 255, 255, 0.96);
   box-shadow:
-    0 14px 30px -10px rgba(122, 63, 184, 0.52),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.88),
-    inset 0 -1px 1px rgba(122, 63, 184, 0.24);
+    inset 0 2.5px 2px rgba(255, 255, 255, 0.95),
+    inset 0 7px 14px rgba(255, 255, 255, 0.34),
+    inset 0 -3px 7px rgba(132, 64, 198, 0.34),
+    0 1px 0 rgba(162, 98, 224, 0.92),
+    0 2px 0 rgba(142, 76, 206, 0.93),
+    0 3px 0 rgba(122, 58, 188, 0.94),
+    0 4px 0 rgba(102, 42, 168, 0.95),
+    0 5px 0 rgba(84, 30, 148, 0.96),
+    0 6px 0 rgba(246, 232, 255, 0.48),
+    0 15px 24px -4px rgba(84, 28, 148, 0.5),
+    0 24px 36px -8px rgba(132, 64, 198, 0.42);
+}
+.liquid-btn-lav:active {
+  transform: perspective(600px) translateY(2.5px) scale(0.985) rotateX(2deg);
+  box-shadow:
+    inset 0 2px 4px rgba(84, 28, 148, 0.28),
+    0 1px 0 rgba(134, 70, 198, 0.9),
+    0 2px 0 rgba(94, 38, 158, 0.94),
+    0 5px 10px -2px rgba(84, 28, 148, 0.42);
 }
 
 .liquid-btn-clear {
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.6) 0%,
-    rgba(255, 255, 255, 0.28) 54%,
-    rgba(246, 234, 255, 0.42) 100%
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(252, 246, 255, 0.62) 52%,
+    rgba(238, 220, 252, 0.76) 100%
   );
-  -webkit-backdrop-filter: blur(14px) saturate(180%);
-  backdrop-filter: blur(14px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  -webkit-backdrop-filter: blur(16px) saturate(210%);
+  backdrop-filter: blur(16px) saturate(210%);
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  border-bottom-color: rgba(154, 102, 212, 0.72);
+  transform: perspective(600px) translateY(-1.5px) rotateX(5deg);
+  transform-style: preserve-3d;
   box-shadow:
-    0 8px 22px -10px rgba(48, 20, 82, 0.26),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.9),
-    inset 0 -1px 1px rgba(122, 63, 184, 0.14);
+    /* Convex crystal dome gloss & lower violet reflection */
+    inset 0 2.5px 2px rgba(255, 255, 255, 1),
+    inset 0 6px 12px rgba(255, 255, 255, 0.42),
+    inset 0 -3px 6px rgba(164, 108, 224, 0.24),
+    /* Physical 3D extruded pearl-crystal rim (5px depth) */
+    0 1px 0 rgba(214, 184, 244, 0.95),
+    0 2px 0 rgba(190, 150, 232, 0.95),
+    0 3px 0 rgba(166, 118, 218, 0.95),
+    0 4px 0 rgba(138, 86, 196, 0.95),
+    0 5px 0 rgba(255, 255, 255, 0.55),
+    /* Lifted contact + amethyst caustic cast shadow */
+    0 11px 18px -4px rgba(64, 20, 114, 0.42),
+    0 18px 30px -8px rgba(114, 52, 186, 0.3);
 }
 .liquid-btn-clear::before {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 100%);
 }
 .liquid-btn-clear:hover {
-  transform: translateY(-1px);
+  transform: perspective(600px) translateY(-4px) scale(1.03) rotateX(7deg);
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.78) 0%,
-    rgba(252, 244, 255, 0.48) 54%,
-    rgba(244, 230, 255, 0.62) 100%
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(253, 248, 255, 0.74) 52%,
+    rgba(242, 226, 255, 0.86) 100%
   );
-  border-color: rgba(255, 255, 255, 0.95);
+  border-color: rgba(255, 255, 255, 1);
+  border-bottom-color: rgba(134, 76, 198, 0.8);
+  box-shadow:
+    inset 0 2.5px 2px rgba(255, 255, 255, 1),
+    inset 0 7px 14px rgba(255, 255, 255, 0.5),
+    inset 0 -3px 7px rgba(164, 108, 224, 0.3),
+    0 1px 0 rgba(220, 192, 248, 0.96),
+    0 2px 0 rgba(196, 158, 236, 0.96),
+    0 3px 0 rgba(172, 126, 224, 0.96),
+    0 4px 0 rgba(146, 94, 206, 0.96),
+    0 5px 0 rgba(122, 68, 184, 0.96),
+    0 6px 0 rgba(255, 255, 255, 0.62),
+    0 15px 24px -4px rgba(64, 20, 114, 0.48),
+    0 24px 36px -8px rgba(114, 52, 186, 0.36);
+}
+.liquid-btn-clear:active {
+  transform: perspective(600px) translateY(2.5px) scale(0.985) rotateX(2deg);
+  box-shadow:
+    inset 0 2px 4px rgba(64, 20, 114, 0.22),
+    0 1px 0 rgba(182, 140, 228, 0.94),
+    0 2px 0 rgba(138, 86, 196, 0.96),
+    0 5px 10px -2px rgba(64, 20, 114, 0.38);
 }
 
-/* Enhanced Crystal Optical Liquid Glass pill CTA (used in Edukasi & Informasi cards) */
+/* Enhanced Sculpted 3D Crystal Optical Liquid Glass pill CTA (used in Edukasi & Informasi cards) */
 .liquid-btn-glass-crystal {
   position: relative;
   overflow: hidden;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.52) 0%,
-    rgba(255, 255, 255, 0.16) 52%,
-    rgba(232, 206, 255, 0.36) 100%
+    rgba(255, 255, 255, 0.8) 0%,
+    rgba(252, 246, 255, 0.52) 52%,
+    rgba(234, 212, 254, 0.7) 100%
   );
   -webkit-backdrop-filter: blur(18px) saturate(210%);
   backdrop-filter: blur(18px) saturate(210%);
-  border: 1.5px solid rgba(255, 255, 255, 0.88);
-  border-bottom-color: rgba(186, 134, 238, 0.5);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-bottom-color: rgba(154, 102, 212, 0.7);
+  transform: perspective(600px) translateY(-1.5px) rotateX(5deg);
+  transform-style: preserve-3d;
   box-shadow:
-    inset 0 2px 2px rgba(255, 255, 255, 0.96),
-    inset 0 5px 10px rgba(255, 255, 255, 0.28),
-    inset 0 -2px 5px rgba(155, 93, 229, 0.22),
-    0 2px 0 rgba(176, 130, 224, 0.34),
-    0 10px 24px -10px rgba(74, 29, 124, 0.34),
-    0 4px 10px -4px rgba(122, 63, 184, 0.18);
+    inset 0 2.5px 2px rgba(255, 255, 255, 1),
+    inset 0 6px 12px rgba(255, 255, 255, 0.36),
+    inset 0 -3px 6px rgba(155, 93, 229, 0.24),
+    /* Physical 3D extruded crystal rim (5px depth) */
+    0 1px 0 rgba(212, 180, 242, 0.94),
+    0 2px 0 rgba(186, 144, 230, 0.94),
+    0 3px 0 rgba(160, 110, 216, 0.95),
+    0 4px 0 rgba(134, 80, 196, 0.95),
+    0 5px 0 rgba(255, 255, 255, 0.52),
+    0 11px 18px -4px rgba(74, 29, 124, 0.38),
+    0 18px 28px -8px rgba(122, 63, 184, 0.28);
   transition:
     transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
     background 0.2s ease,
@@ -1373,8 +1461,8 @@ h2.font-display.text-white,
   border-radius: 999px;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.72) 0%,
-    rgba(255, 255, 255, 0.14) 65%,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.16) 65%,
     rgba(255, 255, 255, 0) 100%
   );
   pointer-events: none;
@@ -1388,32 +1476,42 @@ h2.font-display.text-white,
   border-radius: 999px;
   background: linear-gradient(
     0deg,
-    rgba(216, 174, 252, 0.36) 0%,
+    rgba(216, 174, 252, 0.38) 0%,
     rgba(216, 174, 252, 0) 100%
   );
   pointer-events: none;
 }
 
 .liquid-btn-glass-crystal:hover {
-  transform: translateY(-2px);
+  transform: perspective(600px) translateY(-4px) scale(1.03) rotateX(7deg);
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.72) 0%,
-    rgba(250, 240, 255, 0.32) 52%,
-    rgba(230, 198, 255, 0.52) 100%
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(252, 244, 255, 0.68) 52%,
+    rgba(236, 214, 255, 0.82) 100%
   );
-  border-color: rgba(255, 255, 255, 0.98);
+  border-color: rgba(255, 255, 255, 1);
   box-shadow:
-    inset 0 2px 2px rgba(255, 255, 255, 1),
-    inset 0 6px 12px rgba(255, 255, 255, 0.36),
-    inset 0 -2px 6px rgba(155, 93, 229, 0.3),
-    0 3px 0 rgba(164, 110, 222, 0.42),
-    0 14px 28px -10px rgba(96, 38, 162, 0.44),
-    0 6px 14px -4px rgba(122, 63, 184, 0.24);
+    inset 0 2.5px 2px rgba(255, 255, 255, 1),
+    inset 0 7px 14px rgba(255, 255, 255, 0.44),
+    inset 0 -3px 7px rgba(155, 93, 229, 0.32),
+    0 1px 0 rgba(218, 188, 246, 0.96),
+    0 2px 0 rgba(192, 152, 234, 0.96),
+    0 3px 0 rgba(166, 118, 220, 0.96),
+    0 4px 0 rgba(140, 86, 202, 0.96),
+    0 5px 0 rgba(116, 62, 180, 0.96),
+    0 6px 0 rgba(255, 255, 255, 0.58),
+    0 15px 24px -4px rgba(74, 29, 124, 0.44),
+    0 24px 36px -8px rgba(122, 63, 184, 0.34);
 }
 
 .liquid-btn-glass-crystal:active {
-  transform: translateY(1px) scale(0.985);
+  transform: perspective(600px) translateY(2.5px) scale(0.985) rotateX(2deg);
+  box-shadow:
+    inset 0 2px 4px rgba(74, 29, 124, 0.24),
+    0 1px 0 rgba(176, 134, 224, 0.94),
+    0 2px 0 rgba(134, 80, 196, 0.96),
+    0 5px 10px -2px rgba(74, 29, 124, 0.36);
 }
 
 /* Sculptural 3D Pop-Out Translucent Purple Lavender Liquid Glass Pill CTA (Cerita Komunitas) */
@@ -1525,29 +1623,56 @@ h2.font-display.text-white,
 .liquid-btn-dark {
   background: linear-gradient(
     180deg,
-    rgba(36, 26, 48, 0.64) 0%,
-    rgba(20, 14, 28, 0.48) 54%,
-    rgba(14, 10, 20, 0.66) 100%
+    rgba(46, 34, 62, 0.78) 0%,
+    rgba(24, 16, 34, 0.68) 54%,
+    rgba(14, 10, 22, 0.84) 100%
   );
-  -webkit-backdrop-filter: blur(14px) saturate(180%);
-  backdrop-filter: blur(14px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.36);
+  -webkit-backdrop-filter: blur(16px) saturate(190%);
+  backdrop-filter: blur(16px) saturate(190%);
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
+  border-bottom-color: rgba(8, 4, 14, 0.85);
+  transform: perspective(600px) translateY(-1.5px) rotateX(5deg);
+  transform-style: preserve-3d;
   box-shadow:
-    0 10px 26px -10px rgba(16, 8, 30, 0.42),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.4),
-    inset 0 -1px 1px rgba(214, 168, 242, 0.14);
+    inset 0 2px 2px rgba(255, 255, 255, 0.46),
+    inset 0 -2px 5px rgba(214, 168, 242, 0.2),
+    0 1px 0 rgba(28, 18, 40, 0.92),
+    0 2px 0 rgba(20, 12, 30, 0.94),
+    0 3px 0 rgba(12, 6, 20, 0.96),
+    0 4px 0 rgba(6, 2, 12, 0.98),
+    0 11px 18px -4px rgba(10, 4, 20, 0.54),
+    0 18px 28px -8px rgba(48, 18, 86, 0.36);
 }
 .liquid-btn-dark::before {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0) 100%);
 }
 .liquid-btn-dark:hover {
-  transform: translateY(-1px);
+  transform: perspective(600px) translateY(-4px) scale(1.025) rotateX(7deg);
   background: linear-gradient(
     180deg,
-    rgba(42, 30, 56, 0.78) 0%,
-    rgba(24, 17, 34, 0.66) 54%,
-    rgba(16, 11, 24, 0.82) 100%
+    rgba(56, 40, 74, 0.86) 0%,
+    rgba(28, 19, 40, 0.78) 54%,
+    rgba(16, 11, 26, 0.9) 100%
   );
+  border-color: rgba(255, 255, 255, 0.56);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.58),
+    inset 0 -2px 6px rgba(214, 168, 242, 0.28),
+    0 1px 0 rgba(30, 20, 44, 0.92),
+    0 2px 0 rgba(22, 14, 34, 0.94),
+    0 3px 0 rgba(14, 8, 22, 0.96),
+    0 4px 0 rgba(8, 3, 14, 0.98),
+    0 5px 0 rgba(4, 1, 8, 0.98),
+    0 15px 24px -4px rgba(10, 4, 20, 0.6),
+    0 24px 36px -8px rgba(64, 24, 112, 0.42);
+}
+.liquid-btn-dark:active {
+  transform: perspective(600px) translateY(2.5px) scale(0.985) rotateX(2deg);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.45),
+    0 1px 0 rgba(18, 10, 28, 0.94),
+    0 2px 0 rgba(8, 3, 14, 0.98),
+    0 5px 10px -2px rgba(10, 4, 20, 0.5);
 }
 
 /* Sculptural 3D Pop-Out Liquid Glass Floating Buttons (Konsultasi Daring & Keluar Cepat) */
@@ -2044,7 +2169,8 @@ body.a11y-high-contrast .liquid-sos-glass {
 
 body.a11y-high-contrast h1.font-display,
 body.a11y-high-contrast h2.font-display,
-body.a11y-high-contrast #tentang h2.font-display {
+body.a11y-high-contrast #tentang h2.font-display,
+body.a11y-high-contrast .liquid-header a {
   text-shadow: none !important;
 }
 

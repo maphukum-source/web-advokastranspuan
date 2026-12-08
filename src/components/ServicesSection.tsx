@@ -87,7 +87,7 @@ export function ServicesSection({ onSelectTopic }: ServicesSectionProps) {
                   seed={30 + idx}
                 />
               </h3>
-              <p className="mb-3 max-w-[24ch] text-[14.5px] leading-[1.45] text-[#241b2c]">
+              <p className="mb-3.5 max-w-[24ch] text-[14.5px] font-medium leading-[1.45] text-[#1d1226]">
                 {svc.description}
               </p>
             </div>
@@ -95,7 +95,7 @@ export function ServicesSection({ onSelectTopic }: ServicesSectionProps) {
               href="#bantuan"
               onClick={() => onSelectTopic(svc.title)}
               aria-label={`Ajukan ${svc.title}`}
-              className="liquid-btn-clear mt-1 inline-flex min-h-[40px] self-start items-center gap-2 rounded-full px-4 text-sm font-semibold text-[#141414]"
+              className="liquid-btn-clear mt-1.5 inline-flex min-h-[42px] self-start items-center gap-2 rounded-full px-5 text-sm font-bold text-[#141414]"
             >
               <span className="relative z-10">Ajukan</span>
               <svg
