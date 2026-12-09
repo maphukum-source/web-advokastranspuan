@@ -53,7 +53,7 @@ export function WhatsAppChatPopover({
           role="dialog"
           aria-modal="false"
           aria-labelledby="wa-quickchat-title"
-          className="fixed bottom-[126px] left-3 z-50 flex max-h-[min(640px,calc(100vh-150px))] w-[calc(100vw-1.5rem)] max-w-[376px] flex-col overflow-hidden rounded-2xl border border-[#c8ffdc]/70 bg-gradient-to-br from-white/78 via-[#f3fff7]/68 to-[#e6f9ed]/76 text-[#141414] shadow-[0_28px_72px_-16px_rgba(8,66,30,0.44),inset_0_1.5px_1px_rgba(255,255,255,0.92)] backdrop-blur-2xl backdrop-saturate-[1.9] sm:bottom-[154px] sm:left-5 sm:w-[calc(100vw-2rem)]"
+          className="fixed bottom-[68px] left-3 z-50 flex max-h-[min(640px,calc(100vh-120px))] w-[calc(100vw-1.5rem)] max-w-[376px] flex-col overflow-hidden rounded-2xl border border-[#c8ffdc]/70 bg-gradient-to-br from-white/78 via-[#f3fff7]/68 to-[#e6f9ed]/76 text-[#141414] shadow-[0_28px_72px_-16px_rgba(8,66,30,0.44),inset_0_1.5px_1px_rgba(255,255,255,0.92)] backdrop-blur-2xl backdrop-saturate-[1.9] sm:bottom-[154px] sm:left-5 sm:max-h-[min(640px,calc(100vh-150px))] sm:w-[calc(100vw-2rem)]"
         >
           {/* Emerald translucent glass header */}
           <div className="flex items-center justify-between gap-3 border-b border-white/45 bg-gradient-to-r from-[#128c45]/88 via-[#1aa352]/82 to-[#0f7439]/88 px-4 py-3 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.38)]">
@@ -195,18 +195,18 @@ export function WhatsAppChatPopover({
         </aside>
       )}
 
-      {/* Floating Round 3D Translucent Emerald WhatsApp Orb directly above Konsultasi Daring */}
-      <div className="group fixed bottom-[68px] left-3 z-40 flex items-center gap-2.5 sm:bottom-[86px] sm:left-5">
+      {/* Floating Round 3D Translucent Emerald WhatsApp Orb (aligned beside Konsultasi on mobile, above on desktop) */}
+      <div className="group fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-3 z-40 flex items-center gap-2.5 sm:bottom-[86px] sm:left-5">
         <button
           type="button"
           onClick={onToggle}
           aria-expanded={open}
           aria-label="Buka chat cepat WhatsApp Hotline 0821-3719-2562"
           title="Chat WhatsApp · 0821-3719-2562"
-          className="btn-3d-glass-wa inline-flex h-[46px] w-[46px] cursor-pointer items-center justify-center rounded-full text-white sm:h-[56px] sm:w-[56px]"
+          className="btn-3d-glass-wa inline-flex h-[44px] w-[44px] cursor-pointer items-center justify-center rounded-full text-white sm:h-[56px] sm:w-[56px]"
         >
           <svg
-            className="relative z-10 h-6 w-6 fill-current drop-shadow-[0_1.5px_3px_rgba(4,56,22,0.65)] sm:h-7 sm:w-7"
+            className="relative z-10 h-5 w-5 fill-current drop-shadow-[0_1.5px_3px_rgba(4,56,22,0.65)] sm:h-7 sm:w-7"
             viewBox="0 0 32 32"
             aria-hidden="true"
           >

@@ -69,6 +69,16 @@ export const ASSETS = {
     '/src/assets/images/story_komunitas_coffee_1796142642554.jpg',
   storyKomunitasParalegal:
     '/src/assets/images/story_komunitas_paralegal_1796142645909.jpg',
+  storyKlinikRamah:
+    '/src/assets/images/story_klinik_ramah_1796834551394.jpg',
+  storyPanggungSuara:
+    '/src/assets/images/story_panggung_suara_1796834571508.jpg',
+  storyIbuDapur:
+    '/src/assets/images/story_ibu_dan_dapur_1796834572467.jpg',
+  storyPuisiCatatan:
+    '/src/assets/images/story_puisi_catatan_1796834574902.jpg',
+  kegiatanHandsWarm:
+    '/src/assets/images/kegiatan_hands_warm_1796834548452.jpg',
   watercolorWash: '/src/assets/images/watercolor_wash_1796015783274.jpg',
 } as const;
 
@@ -101,26 +111,30 @@ export const EDUCATION_ITEMS: EducationItem[] = [
     icon: 'law',
     title: 'Hak & regulasi',
     summary:
-      'Hak Anda saat diperiksa polisi, saat ditahan, dan saat mengalami kekerasan.',
+      'Hak konstitusional Anda saat diperiksa aparat, saat ditahan, mengakses layanan publik, dan saat mengalami kekerasan.',
     actionType: 'modal',
-    readingTime: '4 menit baca',
+    readingTime: '6 menit baca',
     sections: [
       {
         heading: 'Hak konstitusional atas perlindungan yang setara',
-        body: 'Setiap orang berhak atas pengakuan, jaminan, perlindungan, dan kepastian hukum yang adil serta perlakuan yang sama di hadapan hukum (UUD 1945 Pasal 28D ayat 1). Identitas gender tidak pernah menghapus hak dasar Anda sebagai warga negara.',
+        body: 'Setiap orang berhak atas pengakuan, jaminan, perlindungan, dan kepastian hukum yang adil serta perlakuan yang sama di hadapan hukum (UUD 1945 Pasal 28D ayat 1 & Pasal 28I ayat 2). Identitas gender tidak pernah menghapus hak dasar Anda sebagai warga negara Indonesia.',
       },
       {
         heading: 'Saat berhadapan dengan pemeriksaan aparat',
-        body: 'Anda berhak mengetahui alasan pemeriksaan, meminta kehadiran pendamping hukum sebelum memberikan keterangan resmi, serta menolak menandatangani berita acara yang tidak sesuai dengan fakta yang Anda sampaikan.',
+        body: 'Anda berhak mengetahui alasan pemeriksaan, meminta kehadiran pendamping hukum sebelum memberikan keterangan resmi, serta menolak menandatangani berita acara (BAP) yang tidak sesuai dengan fakta yang Anda sampaikan.',
         bullets: [
-          'Tanyakan identitas petugas dan dasar surat tugas atau surat pemanggilan.',
-          'Anda berhak menghubungi keluarga, pendamping hukum, atau organisasi bantuan hukum.',
-          'Jika terjadi intimidasi atau kekerasan selama pemeriksaan, catat waktu, tempat, dan ciri petugas sesegera mungkin.',
+          'Tanyakan identitas petugas dan dasar surat tugas atau surat pemanggilan secara tenang.',
+          'Anda berhak menghubungi keluarga, pendamping hukum, atau organisasi bantuan hukum (LBH).',
+          'Jika terjadi intimidasi, razia sewenang-wenang, atau kekerasan selama pemeriksaan, catat waktu, lokasi, dan ciri petugas sesegera mungkin.',
         ],
       },
       {
-        heading: 'Hak korban kekerasan',
-        body: 'Anda berhak mendapatkan layanan medis, visum et repertum, pendampingan psikologis, serta perlindungan dari ancaman berulang tanpa dihakimi atas identitas atau penampilan Anda.',
+        heading: 'Hak atas KTP-el, BPJS, hunian, dan layanan publik',
+        body: 'Warga transpuan memiliki hak yang sama untuk melakukan perekaman KTP-el di Dukcapil, mendaftar BPJS Kesehatan, memperoleh layanan kesehatan tanpa stigma, serta dilindungi dari pengusiran sepihak maupun diskriminasi kerja.',
+      },
+      {
+        heading: 'Hak korban kekerasan (termasuk UU TPKS)',
+        body: 'Berdasarkan UU No. 12 Tahun 2022 tentang Tindak Pidana Kekerasan Seksual (UU TPKS) dan UU Perlindungan Saksi & Korban, Anda berhak mendapatkan layanan medis, visum et repertum, pendampingan psikologis, kerahasiaan identitas, serta perlindungan dari ancaman berulang tanpa dihakimi.',
       },
     ],
   },
@@ -128,26 +142,31 @@ export const EDUCATION_ITEMS: EducationItem[] = [
     id: 'panduan-resource',
     icon: 'book',
     title: 'Panduan & resource',
-    summary: 'Langkah aman mendokumentasikan kejadian dan menyimpan bukti.',
+    summary:
+      'Langkah aman mendokumentasikan kejadian, menyimpan bukti digital anti-doxxing, dan rencana keselamatan diri.',
     actionType: 'modal',
-    readingTime: '5 menit baca',
+    readingTime: '6 menit baca',
     sections: [
       {
         heading: 'Mencatat kronologi dengan rapi',
-        body: 'Segera setelah Anda berada di tempat yang aman, tuliskan urutan peristiwa secara singkat dan faktual. Catatan yang dibuat dekat dengan waktu kejadian sangat membantu proses hukum.',
+        body: 'Segera setelah Anda berada di tempat yang aman, tuliskan urutan peristiwa secara singkat dan faktual. Anda juga dapat memanfaatkan fitur Pencatat Kronologi Aman di halaman ini agar catatan siap diteruskan ke pendamping hukum.',
         bullets: [
           'Tanggal, jam perkiraan, dan lokasi kejadian secara spesifik.',
-          'Siapa saja yang terlibat dan apakah ada saksi di sekitar lokasi.',
+          'Siapa saja yang terlibat dan apakah ada saksi atau kamera CCTV di sekitar lokasi.',
           'Kalimat ancaman, tindakan fisik, atau kerugian materi yang dialami.',
         ],
       },
       {
-        heading: 'Menyimpan bukti digital secara aman',
-        body: 'Ambil tangkapan layar (screenshot) percakapan, profil pelaku, atau komentar beserta tanggal dan tautan URL-nya. Unggah salinan bukti ke email cadangan atau penyimpanan cloud yang kata sandinya hanya Anda ketahui.',
+        heading: 'Menyimpan bukti digital & menghadapi doxxing',
+        body: 'Ambil tangkapan layar (screenshot) percakapan, profil pelaku, tautan URL, atau unggahan sebelum memblokir pelaku. Unggah salinan bukti ke email cadangan atau penyimpanan cloud yang kata sandinya hanya Anda ketahui.',
+        bullets: [
+          'Aktifkan autentikasi dua faktor (2FA) pada WhatsApp, email, dan media sosial.',
+          'Jangan membayar pemerasan daring; simpan bukti ancaman dan segera konsultasikan langkah pelaporan bersama tim kami.',
+        ],
       },
       {
-        heading: 'Keamanan perangkat dan privasi',
-        body: 'Jika ponsel atau komputer dipakai bersama, aktifkan kunci layar, gunakan mode penyamaran (incognito) saat mencari bantuan, dan manfaatkan tombol Keluar cepat (Esc 2×) di situs ini kapan pun dibutuhkan.',
+        heading: 'Rencana keselamatan & keamanan perangkat',
+        body: 'Simpan satu tas darurat kecil berisi salinan dokumen penting jika situasi hunian rawan. Bila ponsel atau komputer dipakai bersama, aktifkan kunci layar, gunakan mode penyamaran (incognito), dan manfaatkan tombol Keluar cepat (Esc 2×) di situs ini kapan pun dibutuhkan.',
       },
     ],
   },
@@ -156,13 +175,13 @@ export const EDUCATION_ITEMS: EducationItem[] = [
     icon: 'play',
     title: 'Artikel & video',
     summary:
-      'Video edukasi singkat tentang transpuan serta kumpulan artikel hak hukum, kesehatan mental, dan inklusi.',
+      '2 video edukasi bernarasi lembut serta 8 artikel mendalam tentang hak hukum, keamanan digital, kesehatan mental, budaya, dan inklusi.',
     actionType: 'modal',
-    readingTime: '2 video · 4 artikel',
+    readingTime: '2 video · 8 artikel',
     sections: [
       {
-        heading: 'Memahami diskriminasi di tempat kerja dan hunian',
-        body: 'Penolakan kerja, pemutusan sepihak, atau pengusiran dari tempat tinggal berdasarkan stigma bukan hal yang harus Anda tanggung sendiri. Paralegal komunitas dapat membantu mediasi, surat klarifikasi, hingga rujukan pengaduan.',
+        heading: 'Memahami diskriminasi di tempat kerja, hunian, dan ruang digital',
+        body: 'Penolakan kerja, pengusiran sepihak dari tempat tinggal, maupun perundungan daring (KBGO/doxxing) bukan hal yang harus Anda tanggung sendiri. Paralegal komunitas dapat membantu mediasi, surat klarifikasi, hingga rujukan pengaduan.',
       },
       {
         heading: 'Menjaga kesehatan mental setelah pengalaman traumatis',
@@ -377,6 +396,151 @@ export const COMMUNITY_STORIES: CommunityStory[] = [
       },
     ],
   },
+  {
+    id: 'klinik-ramah-kesehatan',
+    category: 'Akses Layanan',
+    title: 'Disapa dengan nama pilihan di klinik ramah',
+    excerpt:
+      'Setelah lima tahun takut memeriksakan kesehatan karena pengalaman ditolak, satu rujukan klinik inklusif dan pendampingan BPJS mengubah segalanya.',
+    readingTime: '5 menit baca',
+    image: ASSETS.storyKlinikRamah,
+    imageAlt:
+      'Ilustrasi tinta dan cat air seorang transpuan tersenyum lega disambut hangat oleh dokter perempuan ramah di klinik komunitas dengan vas bunga lavender',
+    imageCaption:
+      'Ilustrasi 1 — Senyum hangat di meja pemeriksaan yang akhirnya membuatku merasa aman sebagai pasien.',
+    imagePosition: '50% 30%',
+    kbClass: 'story-kb-1',
+    authorNote: 'Nama disamarkan · Dibagikan atas izin penulis',
+    paragraphs: [
+      'Selama hampir lima tahun, setiap kali demam tinggi atau nyeri sendi, aku memilih menahannya sendiri di kamar kos daripada datang ke fasilitas kesehatan. Ingatan tentang tatapan sinis dan nama yang dipanggil dengan nada mengejek di ruang tunggu dulu masih membuat jantungku berdebar.',
+      'Suatu hari seorang teman dari jaringan pendampingan mengenalkanku pada klinik mitra yang ramah keragaman gender sekaligus membantuku mengaktifkan kembali BPJS Kesehatan melalui jalur pendampingan KTP-el.',
+      'Ketika perawat dan dokter menyapaku dengan nama pilihanku dan mendengarkan keluhanku dengan tenang, rasa takut bertahun-tahun itu perlahan luruh. Kesehatan bukan kemewahan—ia hak kita semua.',
+    ],
+    chapters: [
+      {
+        subheading: 'Bagian 1 · Lima tahun menahan sakit dalam diam',
+        paragraphs: [
+          'Dulu aku selalu mengandalkan obat warung setiap kali tubuhku melemah. Bukan karena aku meremehkan kesehatan, melainkan karena pengalaman pahit bertahun-tahun lalu ketika petugas loket memanggil namaku keras-keras sambil saling berbisik dan tertawa dengan beberapa pengunjung lain.',
+          'Sejak hari itu, setiap kali melihat bangunan klinik atau puskesmas, tanganku otomatis dingin. Aku merasa tidak pantas duduk di ruang tunggu yang sama dengan warga lain, padahal aku hanya ingin sembuh dan bisa bekerja kembali.',
+        ],
+      },
+      {
+        subheading: 'Bagian 2 · Mengurus BPJS dan melangkah bersama pendamping',
+        paragraphs: [
+          'Ketika batukku tak kunjung reda lebih dari tiga minggu, seorang kawan paralegal komunitas datang membawakan teh jahe dan menawarkan diri menemaniku. Ia juga membantuku mengecek status kepesertaan BPJS Kesehatan yang sebelumnya terbengkalai karena kendala administrasi.',
+          'Pagi itu kami datang ke sebuah klinik komunitas berjendela lebar yang hangat. Di atas meja resepsionis terdapat vas kecil berisi bunga lavender. Petugasnya mencatat data administrasi dengan sopan, lalu berbisik ramah menanyakan nama panggilan yang paling nyaman untukku saat dipanggil ke ruang periksa.',
+        ],
+        pullQuote:
+          'Ketika dokter menyapaku dengan tenang dan mendengarkan keluhanku tanpa menghakimi, rasa takut lima tahun itu akhirnya luruh.',
+      },
+      {
+        subheading: 'Bagian 3 · Berani merawat tubuh dengan bermartabat',
+        paragraphs: [
+          'Di dalam ruang periksa, dokter menjelaskan kondisiku dengan bahasa yang mudah dipahami, meresepkan obat, dan menjadwalkan kontrol dua minggu kemudian tanpa satu pun pertanyaan yang menyudutkan identitas pribadiku.',
+          'Sepulang dari klinik, aku merasa seperti mendapatkan kembali sebagian dari hakku sebagai warga negara. Kini aku rutin mengajak kawan-kawan transpuan lansia di sekitar rumah untuk tidak menunda pemeriksaan medis dan berani mengakses layanan kesehatan yang aman.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'panggung-puisi-suara',
+    category: 'Seni & Suara',
+    title: 'Panggung kecil tempat suaraku tak lagi gemetar',
+    excerpt:
+      'Dari catatan puisi yang dulu hanya berani disimpan di bawah bantal, hingga membacakannya di malam seni komunitas yang penuh tepuk tangan hangat.',
+    readingTime: '6 menit baca',
+    image: ASSETS.storyPanggungSuara,
+    imageAlt:
+      'Ilustrasi tinta dan cat air penyair transpuan berselendang batik lavender membacakan puisi hangat di depan mikrofon panggung komunitas berlampu peri',
+    imageCaption:
+      'Ilustrasi 1 — Membacakan puisi di bawah untaian lampu peri dan tatapan penuh kehangatan.',
+    imagePosition: '50% 25%',
+    kbClass: 'story-kb-2',
+    authorNote: 'Nama disamarkan · Peserta lokakarya seni J.E.L.I.T.A',
+    paragraphs: [
+      'Menulis puisi adalah caraku bertahan di malam-malam paling sunyi. Selama bertahun-tahun, buku catatan bersampul kulit itu selalu kusembunyikan di laci paling bawah karena aku merasa tak ada yang ingin mendengar isi kepalaku.',
+      'Lewat kelas pemulihan seni dan panggung kecil J.E.L.I.T.A di Yogyakarta, aku memberanikan diri berdiri di depan mikrofon. Kertas di tanganku sempat bergetar pada bait pertama, namun senyum teman-teman dan para sekutu di kursi depan membuat suaraku menguat.',
+      'Malam itu aku belajar bahwa seni bukan sekadar pelarian—ia adalah jembatan yang membuat dunia melihat kemanusiaan kita secara utuh.',
+    ],
+    chapters: [
+      {
+        subheading: 'Bagian 1 · Buku catatan kecil di sudut kedai teh jahe',
+        paragraphs: [
+          'Setiap kali hari terasa terlalu berat oleh komentar sinis di jalanan atau penolakan kerja, aku mampir ke sebuah kedai kecil di pinggir kota, memesan segelas wedang jahe hangat, dan membuka buku catatan kulitku. Di lembar-lembar itulah aku menuliskan segala hal yang tak sempat kuucapkan.',
+          'Sebagian besar puisiku berbicara tentang rindu pada rumah, tentang langit ungu setelah hujan di Yogyakarta, dan tentang harapan sederhana untuk berjalan dengan kepala tegak. Aku tak pernah menyangka tulisan-tulisan sunyi itu suatu hari akan didengar banyak orang.',
+        ],
+        illustration: {
+          src: ASSETS.storyPuisiCatatan,
+          alt: 'Ilustrasi tinta dan cat air buku catatan kulit terbuka di meja kayu kedai dengan pena tinta, bunga lavender kering, dan dua cangkir wedang jahe hangat',
+          caption:
+            'Ilustrasi 2 — Buku catatan dan secangkir wedang jahe hangat: tempat bait-bait pertama lahir dari kesunyian.',
+          position: '50% 50%',
+        },
+      },
+      {
+        subheading: 'Bagian 2 · Malam lampu peri dan bait yang menggetarkan',
+        paragraphs: [
+          'Saat panitia lokakarya seni J.E.L.I.T.A mengajakku ikut membaca karya pada malam lelang amal, aku sempat menolak dua kali karena gugup. Namun seorang sahabat meminjamkanku selendang batik berwarna lavender dan berkata, “Bacalah seolah kau sedang berbicara kepada dirimu sendiri sepuluh tahun lalu.”',
+          'Begitu lampu panggung menyala hangat di bawah untaian bunga lavender, aku menarik napas dalam dan membaca bait demi bait. Ruangan mendadak hening penuh perhatian. Ketika baris terakhir selesai kubacakan, tepuk tangan panjang terdengar—bukan tepuk tangan belas kasihan, melainkan penghargaan tulus atas karya dan kejujuran.',
+        ],
+        pullQuote:
+          'Seni adalah jembatan paling lembut untuk membuat dunia melihat bahwa kami punya cerita, rasa, dan kemanusiaan yang utuh.',
+      },
+      {
+        subheading: 'Bagian 3 · Ketika puisi menyalakan ruang aman bagi kawan lain',
+        paragraphs: [
+          'Seusai acara, seorang mahasiswa yang hadir sebagai tamu berkata bahwa puisiku membuatnya sadar betapa menyakitkannya candaan merendahkan yang dulu kerap ia anggap biasa. Sebagian karya kolaborasi puisi dan lukisan malam itu bahkan terjual dalam lelang amal untuk dana darurat rumah aman.',
+          'Kini aku tak lagi menyembunyikan buku catatanku di bawah bantal. Suaraku layak didengar, dan setiap kata yang kubagikan kutujukan agar kawan-kawan muda tidak lagi merasa harus membisu.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sepiring-sayur-dapur-ibu',
+    category: 'Keluarga',
+    title: 'Sepiring sayur hangat di dapur ibu',
+    excerpt:
+      'Butuh waktu bertahun-tahun untuk menyembuhkan jarak di rumah, hingga sore penuh aroma rempah di dapur mempertemukan kembali kasih ibu dan anak.',
+    readingTime: '6 menit baca',
+    image: ASSETS.storyIbuDapur,
+    imageAlt:
+      'Ilustrasi tinta dan cat air transpuan tersenyum lembut memasak bersama ibunya yang ramah di dapur rumah Indonesia bermandikan cahaya sore keemasan',
+    imageCaption:
+      'Ilustrasi 1 — Memasak bersama ibu di dapur sore yang hangat, merajut kembali jembatan kasih keluarga.',
+    imagePosition: '50% 25%',
+    kbClass: 'story-kb-3',
+    authorNote: 'Nama disamarkan · Dibagikan atas izin penulis dan keluarga',
+    paragraphs: [
+      'Setelah sempat merantau jauh selama empat tahun karena takut mengecewakan orang tua, kabar bahwa ibu mulai sering sakit membuatku memberanikan diri mengirim pesan singkat setiap minggu. Awalnya hanya menanyakan apakah ibu sudah minum obat atau makan tepat waktu.',
+      'Dengan bekal sesi konseling keluarga dari jaringan pendampingan, aku belajar pulang tanpa mengharapkan kesempurnaan seketika—cukup hadir dengan sabar dan penuh kasih.',
+      'Sore itu di dapur yang beraroma lengkuas dan daun salam, ibu menyerahkan sendok kayu kepadaku sambil tersenyum pelan dan berkata: “Nak, tolong cicipi sayurnya, dari dulu masakanmu selalu pas.” Di situlah aku tahu, rumah perlahan memelukku kembali.',
+    ],
+    chapters: [
+      {
+        subheading: 'Bagian 1 · Jarak bertahun-tahun dan pesan singkat tiap hari Minggu',
+        paragraphs: [
+          'Perpisahan dengan rumah dulu tidak terjadi dalam pertengkaran besar, melainkan dalam keheningan yang panjang dan canggung. Aku pergi merantau ke kota lain agar orang tuaku tidak terus mendengar gunjingan tetangga, meski hatiku selalu tertinggal di halaman rumah.',
+          'Lewat obrolan bersama konselor psikososial, aku belajar bahwa menjaga batasan bukan berarti memutus kasih sepenuhnya. Aku mulai mengirim pesan singkat setiap hari Minggu—mengirim foto masakan buatanku, menanyakan kabar tanaman ibu, dan sekali-sekali mengirim paket bahan makanan.',
+        ],
+      },
+      {
+        subheading: 'Bagian 2 · Mengajak ibu membaca cerita dengan hati tenang',
+        paragraphs: [
+          'Suatu hari sepupuku yang menjadi sekutu keluarga membantu ibu membaca panduan keluarga ramah transpuan yang kubagikan. Ibu ternyata bukan membenciku—ia hanya ketakutan membayangkan aku hidup sendirian dan disakiti orang di luar sana.',
+          'Ketika aku akhirnya pulang pada suatu sore yang cerah sambil membawa setangkai lavender kecil untuk ditaruh di jendela dapur, ibu langsung memeluk bahuku cukup lama sebelum mengajakku mengiris bawang bersama seperti masa kecilku dulu.',
+        ],
+        pullQuote:
+          'Ternyata yang paling ditakutkan ibu bukan diriku—melainkan ketakutannya jika aku harus menghadapi dunia yang keras sendirian.',
+      },
+      {
+        subheading: 'Bagian 3 · Hangatnya dapur dan doa yang menyatukan',
+        paragraphs: [
+          'Kami berdiri berdampingan di depan kompor, tertawa kecil saat uap panci mengepul memenuhi cahaya matahari sore. Tidak semua pertanyaan ibu terjawab dalam satu hari, tetapi ruang makan kami kini kembali hangat oleh obrolan jujur dan doa yang tulus.',
+          'Bagi siapa pun yang masih menunggu jembatan pulang bersama keluarga: jaga dirimu baik-baik lebih dulu, kelilingi dirimu dengan sahabat yang menyayangimu, dan percayalah bahwa kasih yang tulus sering menemukan jalannya sendiri meski perlahan.',
+        ],
+      },
+    ],
+  },
 ];
 
 export const FAQ_ITEMS: FaqItem[] = [
@@ -388,21 +552,31 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Apakah layanan ini berbayar?',
     answer:
-      'Pendampingan awal dan konsultasi tidak dipungut biaya. Jika perkara membutuhkan biaya lain, kami jelaskan dulu dan bantu mencari dukungan.',
+      'Pendampingan awal, konsultasi daring, dan konseling psikososial tidak dipungut biaya. Jika perkara hukum membutuhkan biaya lanjutan, kami jelaskan terlebih dahulu dan bantu mencarikan dukungan.',
+  },
+  {
+    question: 'Apakah tim dapat membantu pendampingan KTP-el, BPJS, atau rujukan klinik ramah?',
+    answer:
+      'Ya. Melalui jaringan paralegal komunitas dan mitra layanan sosial, kami membantu informasi jadwal perekaman KTP-el Dukcapil, panduan pendaftaran BPJS Kesehatan, serta rujukan klinik ramah keragaman gender.',
   },
   {
     question: 'Apa yang harus disiapkan sebelum melapor?',
     answer:
-      'Catat tanggal, tempat, dan kronologi singkat. Simpan foto, tangkapan layar, atau pesan sebagai bukti di tempat yang aman, misalnya email cadangan.',
+      'Catat tanggal, tempat, dan kronologi singkat. Simpan foto, tangkapan layar (termasuk URL untuk kasus daring), atau pesan sebagai bukti di tempat yang aman, misalnya email cadangan.',
   },
   {
     question: 'Bagaimana jika saya dalam bahaya sekarang?',
     answer:
-      'Pergi ke tempat yang aman lebih dulu, lalu hubungi 112 atau hotline darurat kami. Centang pilihan "dalam bahaya" pada formulir agar diprioritaskan.',
+      'Pergi ke tempat yang aman lebih dulu, lalu hubungi 112 atau hotline darurat kami di 0821-3719-2562. Centang pilihan "dalam bahaya" pada formulir agar diprioritaskan.',
+  },
+  {
+    question: 'Ke mana hasil lelang amal karya seni & puisi J.E.L.I.T.A disalurkan?',
+    answer:
+      '100% hasil lelang amal dan donasi karya seni para perupa J.E.L.I.T.A disalurkan untuk Yayasan Transpuan Yogyakarta guna mendukung rumah aman, perawatan kesehatan transpuan lansia, dan pelatihan kemandirian komunitas.',
   },
   {
     question: 'Bagaimana mengakses situs ini dengan aman?',
     answer:
-      'Gunakan mode penyamaran, hapus riwayat jika perangkat dipakai bersama, dan tekan Esc dua kali atau tombol Keluar cepat untuk segera menutup halaman.',
+      'Gunakan mode penyamaran (incognito), hapus riwayat jika perangkat dipakai bersama, dan tekan Esc dua kali atau tombol Keluar cepat untuk segera menyamarkan halaman.',
   },
 ];

@@ -18,6 +18,8 @@ export const EDU_MEDIA_IMAGES = {
   rights: '/src/assets/images/edu_video_scene_rights_1796148003837.jpg',
   allyship: '/src/assets/images/edu_video_scene_allyship_1796148006088.jpg',
   mentalCare: '/src/assets/images/edu_article_mental_care_1796148006753.jpg',
+  digitalSafety: '/src/assets/images/edu_article_digital_safety_1796834574320.jpg',
+  housingHealth: '/src/assets/images/edu_article_housing_health_1796834574156.jpg',
 } as const;
 
 export const EDU_VIDEOS: EduVideo[] = [
@@ -397,5 +399,189 @@ export const EDU_ARTICLES: EduArticle[] = [
     ],
     suggestedChatPrompt:
       'Bagaimana cara saya sebagai anggota keluarga atau teman mendukung saudara transpuan agar ia merasa aman dan diterima?',
+  },
+  {
+    id: 'keamanan-digital-anti-doxxing',
+    category: 'hak-hukum',
+    categoryLabel: 'Hak & Hukum',
+    title: 'Keamanan Digital & Menghadapi Kekerasan Berbasis Gender Online (KBGO)',
+    summary:
+      'Panduan melindungi privasi akun media sosial, menghadapi doxxing dan ancaman penyebaran data pribadi, serta mengumpulkan bukti digital yang sah secara hukum.',
+    readingTime: '6 menit baca',
+    author: 'Tim Keamanan Digital & Paralegal',
+    publishedDate: 'Edisi 2026',
+    image: EDU_MEDIA_IMAGES.digitalSafety,
+    imageAlt:
+      'Ilustrasi cat air meja kerja tenang dengan gembok kristal ungu bercahaya di atas ponsel, buku catatan, teh hangat, dan bunga lavender',
+    imageCaption:
+      'Ilustrasi — Merawat ketenangan ruang digital dengan perlindungan privasi dan dokumentasi bukti yang aman.',
+    keyTakeaways: [
+      'Penyebaran data pribadi tanpa izin (doxxing), ancaman, atau penyebaran konten intim non-konsensual dapat diproses hukum melalui UU TPKS dan UU Perlindungan Data Pribadi.',
+      'Aktifkan autentikasi dua faktor (2FA) dan pisahkan email pendaftaran media sosial dari email pribadi penting.',
+      'Simpan bukti tangkapan layar lengkap bersama tautan URL profil pelaku, tanggal, dan jam kejadian sebelum memblokir akun pelaku.',
+      'Jangan membalas provokasi atau membayar pemerasan—segera hubungi pendamping hukum atau SAFEnet / tim advokasi kami.',
+    ],
+    sections: [
+      {
+        heading: 'Mengenali bentuk KBGO dan doxxing yang sering menyasar transpuan',
+        paragraphs: [
+          'Kekerasan Berbasis Gender Online (KBGO) mencakup perundungan massal di kolom komentar, penyebaran alamat rumah atau nomor telepon tanpa izin (doxxing), pemerasan daring, hingga pembuatan akun palsu untuk merusak reputasi seseorang.',
+          'Meski terjadi di layar ponsel, dampak KBGO sangat nyata terhadap keselamatan fisik, pekerjaan, dan kesehatan mental penyintas. Hukum Indonesia melalui UU No. 12 Tahun 2022 (UU TPKS) Pasal 14 tentang kekerasan seksual berbasis elektronik serta UU Pelindungan Data Pribadi (UU PDP) memberi dasar hukum untuk melindungi korban.',
+        ],
+      },
+      {
+        heading: 'Langkah cepat saat mengalami ancaman atau penyebaran data pribadi',
+        paragraphs: [
+          'Ketika serangan daring terjadi, wajar jika muncul rasa panik. Tarik napas sejenak, lalu lakukan urutan penyelamatan akun dan bukti berikut:',
+        ],
+        bullets: [
+          'Ambil tangkapan layar (screenshot) utuh yang memperlihatkan nama pengguna, URL profil, isi pesan/komentar, dan stempel waktu sebelum menghapus atau memblokir pelaku.',
+          'Ubah pengaturan privasi akun menjadi privat sementara, matikan penandaan lokasi (geotagging) pada foto, dan aktifkan verifikasi dua langkah (2FA).',
+          'Minta bantuan satu teman terpercaya untuk memantau atau mengarsipkan unggahan berbahaya agar Anda bisa beristirahat dari layar.',
+          'Simpan seluruh arsip bukti di folder cloud terpisah dan konsultasikan langkah pelaporan atau takedown konten dengan tim pendamping hukum kami.',
+        ],
+      },
+      {
+        heading: 'Kebiasaan harian menjaga ruang digital tetap aman',
+        paragraphs: [
+          'Gunakan kata sandi yang berbeda untuk setiap akun penting, hindari mengunggah foto identitas resmi atau detail jalan di sekitar tempat tinggal, serta aktifkan pesan sementara (disappearing messages) saat berkoordinasi mengenai informasi sensitif.',
+        ],
+      },
+    ],
+    suggestedChatPrompt:
+      'Saya mengalami doxxing atau ancaman di media sosial. Bagaimana cara menyimpan bukti digital dan melaporkannya dengan aman?',
+  },
+  {
+    id: 'hak-hunian-layanan-kesehatan-inklusif',
+    category: 'hak-hukum',
+    categoryLabel: 'Hak & Hukum',
+    title: 'Hak Atas Hunian Aman, BPJS & Akses Layanan Kesehatan Afirmatif',
+    summary:
+      'Memahami hak penyewa kos/kontrakan saat menghadapi pengusiran sepihak, cara mengurus kepesertaan BPJS Kesehatan, dan hak layanan medis tanpa stigma.',
+    readingTime: '6 menit baca',
+    author: 'Divisi Advokasi & Layanan Sosial',
+    publishedDate: 'Edisi 2026',
+    image: EDU_MEDIA_IMAGES.housingHealth,
+    imageAlt:
+      'Ilustrasi cat air meja beranda rumah Indonesia dengan kunci berpita lavender, kartu jaminan kesehatan, buku catatan, dan vas melati serta lavender',
+    imageCaption:
+      'Ilustrasi — Tempat tinggal yang aman dan akses kesehatan yang manusiawi adalah hak dasar setiap warga.',
+    keyTakeaways: [
+      'Pemilik hunian tidak berhak menyita barang pribadi, menahan KTP, atau mengusir penyewa secara mendadak dengan intimidasi.',
+      'Setiap warga pemegang NIK berhak mendaftar BPJS Kesehatan (termasuk skema PBI/gratis bagi warga kurang mampu melalui pendataan Dinas Sosial).',
+      'Pasien berhak atas kerahasiaan rekam medis dan pelayanan kesehatan tanpa perlakuan merendahkan sesuai UU Kesehatan.',
+      'Jika mengalami penolakan di fasilitas kesehatan atau ancaman pengusiran, hubungi paralegal komunitas untuk mediasi dan rujukan rumah singgah.',
+    ],
+    sections: [
+      {
+        heading: 'Hak penyewa saat menghadapi ancaman pengusiran sepihak',
+        paragraphs: [
+          'Tempat tinggal yang layak adalah kebutuhan dasar untuk hidup aman. Apabila terjadi perselisihan dengan pengelola kos atau lingkungan sekitar, pengusiran sepihak disertai ancaman, penyitaan barang, atau pemaksaan keluar malam hari melanggar prinsip hak asasi dan perjanjian sewa.',
+          'Simpan bukti pembayaran sewa bulanan (struk transfer atau kuitansi) dan kesepakatan awal di pesan WhatsApp. Jika diminta pindah secara mendadak, Anda berhak meminta tenggat waktu yang wajar serta didampingi teman atau paralegal saat mengambil barang pribadi.',
+        ],
+        bullets: [
+          'Jangan menyerahkan KTP asli sebagai jaminan tetap; cukup berikan fotokopi atau foto dengan tanda air “Untuk keperluan administrasi kos”.',
+          'Hubungi hotline kami segera jika membutuhkan rujukan rumah singgah sementara.',
+        ],
+      },
+      {
+        heading: 'Mengakses BPJS Kesehatan dan klinik ramah transpuan',
+        paragraphs: [
+          'Banyak teman transpuan menunda pemeriksaan dokter karena khawatir mendapat pertanyaan yang menyudutkan di meja pendaftaran. Padahal UU Kesehatan menegaskan setiap orang berhak memperoleh pelayanan kesehatan yang aman, bermutu, dan non-diskriminatif.',
+          'Melalui jejaring komunitas di Yogyakarta dan berbagai kota lain, tersedia daftar puskesmas serta klinik mitra yang telah mengikuti pelatihan layanan ramah keragaman gender, termasuk pendampingan pendaftaran BPJS PBI bagi warga yang belum memiliki jaminan kesehatan.',
+        ],
+      },
+    ],
+    suggestedChatPrompt:
+      'Bagaimana langkah hukum jika saya menghadapi pengusiran sepihak dari kos atau ingin rujukan klinik ramah transpuan dan BPJS?',
+  },
+  {
+    id: 'jejak-keberagaman-budaya-nusantara',
+    category: 'dasar-inklusi',
+    categoryLabel: 'Dasar & Inklusi',
+    title: 'Jejak Keberagaman Gender dalam Sejarah & Budaya Nusantara',
+    summary:
+      'Menengok kembali warisan sosial dan budaya di berbagai wilayah Indonesia yang sejak lama mengenal keberagaman ekspresi gender dengan penuh hormat.',
+    readingTime: '5 menit baca',
+    author: 'Tim Riset & Budaya J.E.L.I.T.A',
+    publishedDate: 'Edisi 2026',
+    image: EDU_MEDIA_IMAGES.heritage,
+    imageAlt:
+      'Ilustrasi cat air pendopo Nusantara saat senja dengan motif awan batik lila, bunga melati, dan lentera hangat',
+    imageCaption:
+      'Ilustrasi — Tradisi Nusantara menyimpan sejarah panjang ruang perjumpaan yang menghargai keberagaman manusia.',
+    keyTakeaways: [
+      'Keberagaman identitas dan ekspresi gender bukanlah fenomena baru di Indonesia, melainkan bagian dari sejarah sosial Nusantara.',
+      'Di berbagai daerah—seperti tradisi Bugis, kesenian rakyat Jawa, hingga ruang seni pertunjukan—keberagaman peran sosial telah lama hadir.',
+      'Semangat gotong royong dan tepa selira adalah akar budaya Indonesia yang sejalan dengan penghormatan hak asasi manusia.',
+      'Memahami sejarah membantu masyarakat melihat transpuan sebagai bagian sah dari tenunan budaya bangsa.',
+    ],
+    sections: [
+      {
+        heading: 'Keberagaman yang berakar di tanah sendiri',
+        paragraphs: [
+          'Sering kali beredar anggapan keliru bahwa keberadaan transpuan adalah hal asing yang baru muncul di era modern. Padahal catatan sejarah dan antropologi Nusantara menunjukkan bahwa berbagai masyarakat adat dan kesenian rakyat di Indonesia telah mengenal ragam ekspresi gender selama berabad-abad.',
+          'Di Sulawesi Selatan, masyarakat Bugis secara tradisional mengenal lima peran gender dalam kehidupan sosial dan spiritualnya. Di Jawa, kesenian ludruk, lengger, dan berbagai sanggar seni tradisional juga menjadi ruang ekspresi penting yang dihormati penontonnya dari generasi ke generasi.',
+        ],
+      },
+      {
+        heading: 'Merawat kembali nilai tepa selira di masa kini',
+        paragraphs: [
+          'Nilai luhur “tepa selira”—kemampuan merasakan apa yang dirasakan orang lain—mengajarkan kita untuk tidak melukai sesama hanya karena perbedaan. Saat kita membuka ruang belajar yang jujur tentang sejarah dan kemanusiaan, kita sedang merawat Indonesia yang lebih teduh bagi semua warganya.',
+        ],
+      },
+    ],
+    suggestedChatPrompt:
+      'Bisakah ceritakan lebih lanjut tentang sejarah keberagaman gender di Nusantara dan bagaimana menjelaskannya secara santun ke masyarakat?',
+  },
+  {
+    id: 'pemulihan-trauma-dan-dukungan-sebaya',
+    category: 'kesehatan-mental',
+    categoryLabel: 'Kesehatan Mental',
+    title: 'Langkah Pulih Setelah Pengalaman Kekerasan & Peran Kelompok Sebaya',
+    summary:
+      'Memahami respons trauma pada tubuh, cara membangun rencana perawatan diri harian, dan manfaat penyembuhan melalui seni serta kelompok dukungan sebaya.',
+    readingTime: '6 menit baca',
+    author: 'Tim Konseling & Pemulihan Komunitas',
+    publishedDate: 'Edisi 2026',
+    image: EDU_MEDIA_IMAGES.dawnHope,
+    imageAlt:
+      'Ilustrasi cat air dua sahabat transpuan duduk tenang di bangku taman penuh melati dan lavender menyambut cahaya fajar keemasan',
+    imageCaption:
+      'Ilustrasi — Pemulihan berjalan pelan dan lebih ringan saat ada sahabat yang menemani tanpa terburu-buru.',
+    keyTakeaways: [
+      'Mimpi buruk, mudah terkejut, atau mati rasa setelah peristiwa kekerasan adalah respons alami otak melindungi diri—bukan kesalahan Anda.',
+      'Pemulihan tidak bersifat linear; ada hari-hari yang terasa kuat dan ada hari ketika Anda hanya perlu beristirahat.',
+      'Ekspresi kreatif seperti melukis, menulis puisi, dan berkumpul bersama teman sebaya membantu melepas beban emosional secara aman.',
+      'Anda dapat menjadwalkan sesi konseling psikososial gratis kapan pun merasa siap.',
+    ],
+    sections: [
+      {
+        heading: 'Memahami reaksi tubuh setelah peristiwa yang mengancam',
+        paragraphs: [
+          'Setelah menghadapi pengusiran, kekerasan fisik, atau perundungan berat, tubuh sering tetap berada dalam kondisi siaga meskipun bahaya sudah berlalu. Anda mungkin merasa sulit berkonsentrasi, enggan bertemu orang baru, atau tiba-tiba sedih tanpa pemicu yang jelas.',
+          'Hal pertama yang penting diingat: Anda tidak rusak dan Anda tidak bersalah atas kekerasan yang menimpa Anda. Reaksi tersebut adalah cara tubuh berusaha menjaga Anda tetap selamat.',
+        ],
+      },
+      {
+        heading: 'Merangkai jangkar ketenangan harian dan dukungan sebaya',
+        paragraphs: [
+          'Mulailah dari langkah-langkah paling kecil yang terasa sanggup dilakukan hari ini:',
+        ],
+        bullets: [
+          'Jaga ritme dasar tubuh: minum air cukup, makan teratur meski porsi kecil, dan beri waktu tidur tanpa layar ponsel sebelum terlelap.',
+          'Salurkan emosi lewat medium aman: mencoret-coret warna cat air, menulis puisi di buku catatan, atau mendengarkan musik lembut.',
+          'Hadir di kelompok dukungan sebaya J.E.L.I.T.A: Anda boleh datang hanya untuk duduk dan mendengarkan terlebih dahulu tanpa dipaksa bercerita.',
+        ],
+      },
+      {
+        heading: 'Kapan perlu menjangkau konselor profesional',
+        paragraphs: [
+          'Apabila rasa takut, sedih, atau keputusasaan terus menetap dan membuat aktivitas sehari-hari terasa sangat berat, jangan menanggungnya sendirian. Konselor psikososial kami siap mendampingi secara rahasia, gratis, dan sepenuhnya menghormati identitas Anda.',
+        ],
+      },
+    ],
+    suggestedChatPrompt:
+      'Saya pernah mengalami kejadian traumatis dan masih sering cemas. Bagaimana cara ikut kelompok dukungan sebaya atau konseling gratis?',
   },
 ];

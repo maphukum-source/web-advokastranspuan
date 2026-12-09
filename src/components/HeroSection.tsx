@@ -158,11 +158,11 @@ export function HeroSection({
         className="absolute -top-[74px] bottom-0 left-0 right-0 z-[12] h-[calc(100%+74px)] w-full"
       />
 
-      <div className="relative mx-auto grid max-w-[1240px] grid-cols-1 items-stretch px-4 pt-6 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
+      <div className="relative mx-auto grid max-w-[1240px] grid-cols-1 items-stretch px-4 pt-3 sm:px-6 sm:pt-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
       {/* Left column: kicker, monumental headline, CTAs */}
-      <div className="relative z-10 flex flex-col justify-center gap-7 pb-10 pt-2 lg:pb-12">
+      <div className="relative z-10 flex flex-col justify-center gap-5 pb-8 pt-1 sm:gap-7 sm:pb-10 sm:pt-2 lg:pb-12">
 
-        <div className="font-mono-label tracking-[0.02em] text-[#141414]">
+        <div className="font-mono-label text-[12px] tracking-[0.02em] text-[#141414] sm:text-[13px]">
           {lang === 'en' ? (
             <>
               FREE LEGAL AID,
@@ -184,7 +184,7 @@ export function HeroSection({
         </div>
 
         <h1
-          className="font-display hero-wave-go mt-1 text-[clamp(48px,6.4vw,92px)] leading-[0.92] text-[#141414]"
+          className="font-display hero-wave-go mt-0.5 text-[clamp(36px,10.2vw,52px)] leading-[1.03] text-[#141414] sm:mt-1 sm:text-[clamp(48px,6.4vw,92px)] sm:leading-[0.92]"
           aria-label="Ruang aman, bantuan nyata, keadilan untuk semua."
         >
           <span className="hero-line hero-line-1 block">
@@ -228,25 +228,30 @@ export function HeroSection({
           </span>
         </h1>
 
-        <div className="flex flex-wrap gap-3 pt-1">
+        {/* Mobile quiet editorial values line */}
+        <p className="font-mono-label m-0 text-[11px] font-bold uppercase tracking-[0.06em] text-[#6b2ea8] lg:hidden">
+          Inklusif · Afirmatif · Aman · Tanpa Diskriminasi
+        </p>
+
+        <div className="grid grid-cols-2 gap-2.5 pt-1 sm:flex sm:flex-wrap sm:gap-3">
           <a
             href="#bantuan"
             onClick={() => onSelectTopic('Pendampingan hukum')}
-            className="liquid-btn-lav font-display inline-flex min-h-[48px] items-center gap-2.5 whitespace-nowrap rounded-full px-6 text-[17px] tracking-[0.03em] text-[#141414]"
+            className="liquid-btn-lav font-display inline-flex min-h-[46px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[14.5px] tracking-[0.03em] text-[#141414] sm:min-h-[48px] sm:gap-2.5 sm:px-6 sm:text-[17px]"
           >
             <span className="relative z-10">
               {lang === 'en' ? 'Request Help' : 'Ajukan bantuan'}
             </span>
-            <svg className="relative z-10 h-4 w-4 shrink-0" aria-hidden="true">
+            <svg className="relative z-10 h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true">
               <use href="#arr" />
             </svg>
           </a>
           <button
             type="button"
             onClick={onOpenConsult}
-            className="liquid-btn-clear font-display inline-flex min-h-[48px] cursor-pointer items-center gap-2.5 whitespace-nowrap rounded-full px-6 text-[17px] tracking-[0.03em] text-[#141414]"
+            className="liquid-btn-clear font-display inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[14.5px] tracking-[0.03em] text-[#141414] sm:min-h-[48px] sm:gap-2.5 sm:px-6 sm:text-[17px]"
           >
-            <svg className="relative z-10 h-4 w-4 shrink-0 text-[#7a3fb8]" viewBox="0 0 24 24" aria-hidden="true">
+            <svg className="relative z-10 h-3.5 w-3.5 shrink-0 text-[#7a3fb8] sm:h-4 sm:w-4" viewBox="0 0 24 24" aria-hidden="true">
               <path
                 d="M4 5h16v11H9l-5 4z"
                 fill="none"
@@ -262,7 +267,7 @@ export function HeroSection({
       </div>
 
       {/* Right column: watercolor embrace artwork + animated daisies + atmospheric petals */}
-      <div className="relative order-first mx-auto w-full max-w-[440px] self-end lg:order-none lg:-ml-[8%] lg:max-w-none">
+      <div className="relative order-first mx-auto mb-1 w-full max-w-[300px] self-end sm:mb-0 sm:max-w-[420px] lg:order-none lg:-ml-[8%] lg:max-w-none">
         <button
           type="button"
           onClick={handleArtBurst}

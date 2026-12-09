@@ -419,7 +419,7 @@ export default function App() {
           type="button"
           onClick={handleOpenConsult}
           aria-label="Buka chat Konsultasi Daring"
-          className="btn-3d-glass-black bottom-3 left-3 z-40 inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full px-3.5 text-xs font-bold tracking-[0.01em] text-white sm:bottom-5 sm:left-5 sm:min-h-[50px] sm:gap-2.5 sm:px-5 sm:text-sm"
+          className="btn-3d-glass-black bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-[64px] z-40 inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-xs font-bold tracking-[0.01em] text-white sm:bottom-5 sm:left-5 sm:min-h-[50px] sm:gap-2.5 sm:px-5 sm:text-sm"
         >
           <svg
             className="relative z-10 h-4 w-4 shrink-0 text-[#e7ceff] drop-shadow-[0_1.5px_2px_rgba(0,0,0,0.75)]"
@@ -447,7 +447,7 @@ export default function App() {
         type="button"
         onClick={triggerQuickExit}
         aria-label="Keluar cepat dari situs ini"
-        className="btn-3d-glass-red bottom-3 right-3 z-[60] inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-xs font-bold tracking-[0.01em] text-white sm:bottom-5 sm:right-5 sm:min-h-[50px] sm:gap-2 sm:px-5 sm:text-sm"
+        className="btn-3d-glass-red bottom-[max(0.75rem,env(safe-area-inset-bottom))] right-3 z-[60] inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-xs font-bold tracking-[0.01em] text-white sm:bottom-5 sm:right-5 sm:min-h-[50px] sm:gap-2 sm:px-5 sm:text-sm"
       >
         <span className="relative z-10 text-[14px] leading-none sm:text-[15px]" aria-hidden="true">✕</span>
         <span className="relative z-10">
@@ -458,18 +458,20 @@ export default function App() {
 
       {/* Sticky 3-Zone Top Bar with optical crystal Liquid Glass */}
       <header className="liquid-header sticky top-0 z-30">
-        <div className="mx-auto flex min-h-[72px] max-w-[1240px] items-center justify-between gap-4 px-4 sm:px-6 lg:gap-6 lg:px-8">
+        <div className="mx-auto flex min-h-[62px] max-w-[1240px] items-center justify-between gap-2 px-3.5 sm:min-h-[72px] sm:gap-4 sm:px-6 lg:gap-6 lg:px-8">
           {/* Zone 1: Brand mark */}
           <a
             href="#beranda"
-            className="flex shrink-0 items-center gap-2.5 pr-4 text-[#141414] no-underline sm:gap-3 lg:border-r-[1.5px] lg:border-[#141414]/75 lg:pr-6"
+            className="flex min-w-0 shrink-0 items-center gap-2 pr-1 text-[#141414] no-underline sm:gap-3 sm:pr-4 lg:border-r-[1.5px] lg:border-[#141414]/75 lg:pr-6"
           >
-            <svg className="h-9 w-10 shrink-0 text-[#7a3fb8] sm:h-10 sm:w-11" aria-hidden="true">
-              <use href="#scale" />
-            </svg>
-            <span className="whitespace-nowrap text-[14px] font-semibold leading-[1.15] sm:text-[15px]">
+            <span className="logo-glass-3d h-10 w-11 shrink-0 sm:h-12 sm:w-[52px]">
+              <svg className="h-6 w-7 text-[#5c2299] sm:h-8 sm:w-9" aria-hidden="true">
+                <use href="#scale" />
+              </svg>
+            </span>
+            <span className="whitespace-nowrap text-[13.5px] font-bold leading-[1.15] tracking-[-0.01em] sm:text-[15px]">
               Advokasi Transpuan
-              <span className="block text-[12px] font-medium text-[#3d3542] sm:text-[13px]">
+              <span className="block text-[11px] font-medium text-[#3d3542] sm:text-[13px]">
                 &amp; Kelompok Tertindas
               </span>
             </span>
@@ -492,7 +494,7 @@ export default function App() {
           </nav>
 
           {/* Zone 3: Accessibility & Language + Single primary CTA (desktop) + menu button (mobile) */}
-          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
             <AccessibilityToolbar
               lang={lang}
               onChangeLang={setLang}
@@ -519,7 +521,7 @@ export default function App() {
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label={menuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
               aria-expanded={menuOpen}
-              className="liquid-btn-clear grid h-11 w-11 cursor-pointer place-items-center rounded-full text-[#141414] lg:hidden"
+              className="liquid-btn-clear grid h-10 w-10 cursor-pointer place-items-center rounded-full text-[#141414] sm:h-11 sm:w-11 lg:hidden"
             >
               <svg className="relative z-10 h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
                 {menuOpen ? (
@@ -546,34 +548,39 @@ export default function App() {
         {menuOpen && (
           <nav
             aria-label="Navigasi seluler"
-            className="border-t border-white/80 bg-white/68 px-4 pb-5 pt-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-2xl backdrop-saturate-[200%] lg:hidden"
+            className="border-t border-white/80 bg-gradient-to-b from-white/78 via-[#fbf4ff]/76 to-[#f5e7fe]/80 px-4 pb-5 pt-2.5 shadow-[0_22px_48px_-18px_rgba(74,29,124,0.34),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-2xl backdrop-saturate-[200%] lg:hidden"
           >
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col divide-y divide-[#c391ec]/20">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  className="font-display flex min-h-[44px] items-center px-2 text-[17px] tracking-[0.02em] text-[#141414] hover:text-[#7a3fb8]"
+                  className="font-display flex min-h-[46px] items-center justify-between px-2 text-[18px] tracking-[0.02em] text-[#141414] hover:text-[#7a3fb8]"
                 >
-                  {lang === 'en' ? link.labelEn : link.labelId}
+                  <span>{lang === 'en' ? link.labelEn : link.labelId}</span>
+                  <svg className="h-4 w-4 text-[#7a3fb8]/70" aria-hidden="true">
+                    <use href="#arr" />
+                  </svg>
                 </a>
               ))}
-              <a
-                href="#bantuan"
-                onClick={() => {
-                  handleSelectTopic('Pendampingan hukum');
-                  setMenuOpen(false);
-                }}
-                className="liquid-btn-lav font-display mt-2 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-5 text-[16px] tracking-[0.03em] text-[#141414]"
-              >
-                <span className="relative z-10">
-                  {lang === 'en' ? 'Contact Us' : 'Hubungi Kami'}
-                </span>
-                <svg className="relative z-10 h-4 w-4 shrink-0" aria-hidden="true">
-                  <use href="#arr" />
-                </svg>
-              </a>
+              <div className="pt-3.5">
+                <a
+                  href="#bantuan"
+                  onClick={() => {
+                    handleSelectTopic('Pendampingan hukum');
+                    setMenuOpen(false);
+                  }}
+                  className="liquid-btn-lav font-display inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full px-5 text-[16.5px] tracking-[0.03em] text-[#141414]"
+                >
+                  <span className="relative z-10">
+                    {lang === 'en' ? 'Contact Us' : 'Hubungi Kami'}
+                  </span>
+                  <svg className="relative z-10 h-4 w-4 shrink-0" aria-hidden="true">
+                    <use href="#arr" />
+                  </svg>
+                </a>
+              </div>
             </div>
           </nav>
         )}
@@ -662,17 +669,19 @@ export default function App() {
       </main>
 
       {/* Footer with hand-painted organic top edge */}
-      <footer className="dark-edge relative z-10 mt-14 bg-[#0d0c0e] pb-16 pt-12 text-[#d9d1de]">
+      <footer className="dark-edge relative z-10 mt-14 bg-[#0d0c0e] pb-28 pt-12 text-[#d9d1de] sm:pb-24">
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
             <div>
               <a
                 href="#beranda"
-                className="inline-flex items-center gap-3 text-white no-underline"
+                className="inline-flex items-center gap-3.5 text-white no-underline"
               >
-                <svg className="h-10 w-11 shrink-0 text-[#c391ec]" aria-hidden="true">
-                  <use href="#scale" />
-                </svg>
+                <span className="logo-glass-3d-dark h-12 w-[52px] shrink-0">
+                  <svg className="h-8 w-9 text-[#e4c6ff]" aria-hidden="true">
+                    <use href="#scale" />
+                  </svg>
+                </span>
                 <span className="text-[15px] font-semibold leading-[1.15]">
                   Advokasi
                   <br />

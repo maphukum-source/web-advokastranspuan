@@ -50,11 +50,12 @@ export function ServicesSection({ onSelectTopic }: ServicesSectionProps) {
             density={18}
           />
           <h2
-            className="font-display relative z-10 text-[clamp(34px,3.6vw,50px)] leading-[0.95] text-[#141414]"
+            className="font-display relative z-10 text-[clamp(32px,3.6vw,50px)] leading-[0.95] text-[#141414]"
             aria-label="Layanan kami"
           >
             <AnimatedChars text="Layanan" baseDelay={0.05} stepDelay={0.025} seed={11} />
-            <br />
+            <span className="inline lg:hidden"> </span>
+            <br className="hidden lg:block" />
             <AnimatedChars text="kami" baseDelay={0.22} stepDelay={0.025} seed={12} />
           </h2>
         </div>
@@ -77,7 +78,7 @@ export function ServicesSection({ onSelectTopic }: ServicesSectionProps) {
                 />
               </div>
               <h3
-                className="font-display mb-2 mt-2.5 text-[clamp(21px,1.9vw,26px)] leading-[0.98] text-[#141414]"
+                className="font-display mb-2 mt-2.5 text-[clamp(22px,1.9vw,26px)] leading-[0.98] text-[#141414]"
                 aria-label={svc.title}
               >
                 <AnimatedChars
@@ -87,7 +88,7 @@ export function ServicesSection({ onSelectTopic }: ServicesSectionProps) {
                   seed={30 + idx}
                 />
               </h3>
-              <p className="mb-3.5 max-w-[24ch] text-[14.5px] font-medium leading-[1.45] text-[#1d1226]">
+              <p className="mb-3.5 max-w-[38ch] text-[14.5px] font-medium leading-[1.48] text-[#1d1226] lg:max-w-[24ch]">
                 {svc.description}
               </p>
             </div>

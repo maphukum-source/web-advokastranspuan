@@ -107,7 +107,7 @@ export function AccessibilityToolbar({
         aria-haspopup="dialog"
         aria-label="Pengaturan aksesibilitas, pembaca suara, dan bahasa"
         data-testid="a11y-toolbar-trigger"
-        className="liquid-btn-clear inline-flex min-h-[42px] cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-xs font-bold tracking-[0.03em] text-[#141414]"
+        className="liquid-btn-clear inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-xs font-bold tracking-[0.03em] text-[#141414] sm:min-h-[42px] sm:px-3.5"
       >
         <span className="relative z-10 text-[#6b2ea8]">Aa</span>
         <span aria-hidden="true" className="relative z-10 opacity-45">

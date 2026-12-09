@@ -162,7 +162,7 @@ export function SafetyToolkitSection({
         <div
           role="tablist"
           aria-label="Pilih alat bantu interaktif"
-          className="liquid-glass mb-7 inline-flex max-w-full flex-wrap gap-1.5 rounded-full p-1.5"
+          className="liquid-glass mb-6 grid w-full grid-cols-1 gap-1.5 rounded-2xl p-1.5 sm:mb-7 sm:inline-flex sm:w-auto sm:max-w-full sm:flex-wrap sm:rounded-full"
         >
           {(
             [
@@ -179,7 +179,7 @@ export function SafetyToolkitSection({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveTab(tab.id)}
-                className={`min-h-[44px] shrink-0 cursor-pointer whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition-all ${
+                className={`min-h-[44px] w-full shrink-0 cursor-pointer whitespace-nowrap rounded-xl px-4 py-2 text-left text-sm font-semibold transition-all sm:w-auto sm:rounded-full sm:text-center ${
                   active
                     ? 'liquid-btn-dark text-white'
                     : 'bg-transparent text-[#2d2433] hover:bg-white/55 hover:text-[#141414]'
@@ -197,7 +197,7 @@ export function SafetyToolkitSection({
             aria-hidden="true"
             className="pointer-events-none absolute -inset-x-5 -inset-y-4 -z-10 rounded-3xl bg-[radial-gradient(ellipse_at_16%_28%,rgba(195,145,236,0.42),transparent_56%),radial-gradient(ellipse_at_82%_72%,rgba(242,168,214,0.38),transparent_58%),radial-gradient(ellipse_at_54%_18%,rgba(174,132,236,0.3),transparent_54%)] blur-2xl"
           />
-        <div className="liquid-glass rounded-2xl p-6 sm:p-8">
+        <div className="liquid-glass rounded-2xl p-4 sm:p-8">
           {/* TAB 1: Interactive Situation Triage */}
           {activeTab === 'triage' && (
             <div className="space-y-7">

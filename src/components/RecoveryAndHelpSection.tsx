@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { FAQ_ITEMS } from '../data/advocacyContent';
+import { ASSETS, FAQ_ITEMS } from '../data/advocacyContent';
 import {
   HELP_TOPICS,
   buildSubmissionSummary,
@@ -294,84 +294,174 @@ export function RecoveryAndHelpSection({
             </button>
           </div>
 
-          <div className="liquid-glass-dark mx-auto w-full max-w-[540px] rounded-3xl p-4 sm:p-6 lg:ml-auto lg:mr-0">
-          <svg
-            className="mx-auto w-full"
-            viewBox="0 0 400 300"
-            role="img"
-            aria-label="Ilustrasi cat air tangan-tangan terangkat bersama di bawah hati yang bercahaya"
-          >
-            <defs>
-              <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0" stopColor="#f7c6e4" />
-                <stop offset="1" stopColor="#c391ec" stopOpacity="0" />
-              </radialGradient>
-              <radialGradient id="heartHalo">
-                <stop offset="0" stopColor="#ffb3dd" stopOpacity="0.95" />
-                <stop offset="0.45" stopColor="#ff6fb5" stopOpacity="0.45" />
-                <stop offset="1" stopColor="#ff6fb5" stopOpacity="0" />
-              </radialGradient>
-            </defs>
-            <g filter="url(#paint)">
-              <circle cx="200" cy="140" r="130" fill="url(#sunGlow)" opacity="0.7" />
-              <ellipse cx="200" cy="150" rx="170" ry="90" fill="#7d5aa8" opacity="0.25" />
-            </g>
-            <g filter="url(#paint)" strokeLinecap="round" fill="none">
-              <g strokeWidth="26">
-                <path d="M90 300 L110 190" stroke="#e7b9a0" />
-                <path d="M160 300 L165 165" stroke="#8a5a44" />
-                <path d="M235 300 L238 150" stroke="#f0c9b5" />
-                <path d="M310 300 L292 180" stroke="#b07a5e" />
-              </g>
-            </g>
-            <g filter="url(#paint)">
-              <ellipse cx="111" cy="178" rx="20" ry="24" fill="#e7b9a0" />
-              <ellipse cx="165" cy="152" rx="21" ry="25" fill="#8a5a44" />
-              <ellipse cx="238" cy="137" rx="21" ry="25" fill="#f0c9b5" />
-              <ellipse cx="292" cy="168" rx="20" ry="24" fill="#b07a5e" />
-              <path
-                d="M60 300 Q 110 250 140 300Z M130 300 Q165 245 200 300Z M205 300 Q240 240 270 300Z M265 300 Q300 250 340 300Z"
-                fill="#c391ec"
-                opacity="0.85"
+          <div className="liquid-glass-dark mx-auto w-full max-w-[540px] rounded-3xl p-3 sm:p-4 lg:ml-auto lg:mr-0">
+            <div
+              className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#0d0c0e]"
+              role="img"
+              aria-label="Lukisan cat air empat tangan beragam yang terangkat bersama di bawah hati 3D berkilau"
+            >
+              {/* Hand-painted fine-art watercolor hands reaching upward in solidarity */}
+              <img
+                src={ASSETS.kegiatanHandsWarm}
+                alt="Lukisan cat air tangan-tangan hangat terangkat bersama"
+                loading="lazy"
+                className="h-full w-full object-cover object-bottom"
               />
-            </g>
-            <g className="lglow">
-              <circle className="halo" cx="200" cy="80" r="62" fill="url(#heartHalo)" />
-              <path
-                className="lheart"
-                d="M200 70 c -10 -14 -32 -4 -22 14 l22 20 22 -20 c10 -18 -12 -28 -22 -14z"
-                fill="#ff8cc8"
-                stroke="#fff"
-                strokeWidth="1.5"
+              {/* Soft radial vignette so the watercolor artwork melts seamlessly into the dark glass frame */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_54%,transparent_54%,rgba(13,12,14,0.82)_100%)]"
               />
-              <g fill="#fff">
-                <path
-                  className="tw"
-                  style={{ '--t': '0s' } as React.CSSProperties}
-                  transform="translate(160 52)"
-                  d="M0 -9 L2.2 -2.2 9 0 2.2 2.2 0 9 -2.2 2.2 -9 0 -2.2 -2.2Z"
-                />
-                <path
-                  className="tw"
-                  style={{ '--t': '0.5s' } as React.CSSProperties}
-                  transform="translate(242 60) scale(0.8)"
-                  d="M0 -9 L2.2 -2.2 9 0 2.2 2.2 0 9 -2.2 2.2 -9 0 -2.2 -2.2Z"
-                />
-                <path
-                  className="tw"
-                  style={{ '--t': '0.9s' } as React.CSSProperties}
-                  transform="translate(232 108) scale(0.6)"
-                  d="M0 -9 L2.2 -2.2 9 0 2.2 2.2 0 9 -2.2 2.2 -9 0 -2.2 -2.2Z"
-                />
-                <path
-                  className="tw"
-                  style={{ '--t': '1.3s' } as React.CSSProperties}
-                  transform="translate(166 104) scale(0.7)"
-                  d="M0 -9 L2.2 -2.2 9 0 2.2 2.2 0 9 -2.2 2.2 -9 0 -2.2 -2.2Z"
-                />
-              </g>
-            </g>
-          </svg>
+
+              {/* Sculptural 3D glossy crystal-rose heart floating inside the luminous watercolor aura */}
+              <svg
+                className="lglow pointer-events-none absolute left-1/2 top-[3%] h-[49%] w-[54%] -translate-x-1/2 overflow-visible"
+                viewBox="0 0 240 210"
+                aria-hidden="true"
+              >
+                <defs>
+                  <radialGradient id="heart3dHalo" cx="50%" cy="48%" r="50%">
+                    <stop offset="0%" stopColor="#ffdbf0" stopOpacity="0.92" />
+                    <stop offset="36%" stopColor="#ff74be" stopOpacity="0.48" />
+                    <stop offset="72%" stopColor="#c391ec" stopOpacity="0.2" />
+                    <stop offset="100%" stopColor="#c391ec" stopOpacity="0" />
+                  </radialGradient>
+                  {/* Volumetric 3D spherical ruby-rose body gradient */}
+                  <radialGradient
+                    id="heart3dBody"
+                    cx="36%"
+                    cy="28%"
+                    r="72%"
+                    fx="32%"
+                    fy="24%"
+                  >
+                    <stop offset="0%" stopColor="#ffe3f4" />
+                    <stop offset="22%" stopColor="#ff88c8" />
+                    <stop offset="56%" stopColor="#e6308d" />
+                    <stop offset="84%" stopColor="#9f145e" />
+                    <stop offset="100%" stopColor="#5c0838" />
+                  </radialGradient>
+                  {/* Secondary deep lavender-magenta rim bounce from bottom right */}
+                  <linearGradient id="heart3dRim" x1="15%" y1="10%" x2="88%" y2="92%">
+                    <stop offset="0%" stopColor="#ffffff" stopOpacity="0.88" />
+                    <stop offset="38%" stopColor="#ffd1ec" stopOpacity="0.32" />
+                    <stop offset="75%" stopColor="#b964e8" stopOpacity="0.42" />
+                    <stop offset="100%" stopColor="#ffc0e6" stopOpacity="0.82" />
+                  </linearGradient>
+                  {/* Glossy convex specular dome highlight */}
+                  <linearGradient id="heart3dGloss" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor="#ffffff" stopOpacity="0.96" />
+                    <stop offset="55%" stopColor="#ffeaf7" stopOpacity="0.4" />
+                    <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+                  </linearGradient>
+                  {/* Bottom reflected lavender glow on lower heart curve */}
+                  <linearGradient id="heart3dBounce" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#e7baff" stopOpacity="0" />
+                    <stop offset="55%" stopColor="#f5c6ff" stopOpacity="0.55" />
+                    <stop offset="100%" stopColor="#ffffff" stopOpacity="0.78" />
+                  </linearGradient>
+                  <filter id="heart3dSoftBlur" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="2.2" />
+                  </filter>
+                </defs>
+
+                {/* Pulsing luminous halo behind the 3D heart */}
+                <circle className="halo" cx="120" cy="102" r="88" fill="url(#heart3dHalo)" />
+
+                {/* Sculptural 3D Heart Assembly */}
+                <g className="lheart">
+                  {/* Soft extruded back shadow depth layer */}
+                  <path
+                    d="M120 75 C106 50 66 51 62 84 C58 113 84 134 120 163 C156 134 182 113 178 84 C174 51 134 50 120 75 Z"
+                    transform="translate(0 6)"
+                    fill="#380624"
+                    opacity="0.72"
+                    filter="url(#heart3dSoftBlur)"
+                  />
+
+                  {/* Main volumetric 3D heart body */}
+                  <path
+                    d="M120 72 C106 47 66 48 62 81 C58 110 84 131 120 160 C156 131 182 110 178 81 C174 48 134 47 120 72 Z"
+                    fill="url(#heart3dBody)"
+                    stroke="url(#heart3dRim)"
+                    strokeWidth="2.4"
+                    strokeLinejoin="round"
+                  />
+
+                  {/* Inner volumetric crease shading between left & right lobes */}
+                  <path
+                    d="M120 72 C117 81 118 93 120 100 C122 93 123 81 120 72 Z"
+                    fill="#780c45"
+                    opacity="0.38"
+                    filter="url(#heart3dSoftBlur)"
+                  />
+
+                  {/* Left lobe glossy curved glass highlight */}
+                  <path
+                    d="M74 79 C75 63 92 58 104 65 C107 67 104 75 97 75 C89 75 82 81 80 91 C79 96 73 91 74 79 Z"
+                    fill="url(#heart3dGloss)"
+                  />
+                  {/* Crisp specular sparkle bead on left dome */}
+                  <ellipse
+                    cx="85"
+                    cy="70"
+                    rx="7"
+                    ry="4"
+                    transform="rotate(-28 85 70)"
+                    fill="#ffffff"
+                    opacity="0.92"
+                  />
+
+                  {/* Right lobe subtle secondary highlight */}
+                  <path
+                    d="M134 65 C146 58 162 63 165 77 C160 72 150 69 140 73 C135 74 131 68 134 65 Z"
+                    fill="#ffffff"
+                    opacity="0.48"
+                  />
+
+                  {/* Bottom-right bounced light rim giving physical 3D roundness */}
+                  <path
+                    d="M122 153 C149 131 169 113 171 91 C167 110 148 128 122 148 Z"
+                    fill="url(#heart3dBounce)"
+                    opacity="0.88"
+                  />
+                </g>
+
+                {/* Twinkling crystal starlight accents around the 3D heart */}
+                <g fill="#ffffff">
+                  <path
+                    className="tw"
+                    style={{ '--t': '0s' } as React.CSSProperties}
+                    transform="translate(46 58)"
+                    d="M0 -10 L2.4 -2.4 10 0 2.4 2.4 0 10 -2.4 2.4 -10 0 -2.4 -2.4Z"
+                  />
+                  <path
+                    className="tw"
+                    style={{ '--t': '0.45s' } as React.CSSProperties}
+                    transform="translate(194 64) scale(0.85)"
+                    d="M0 -10 L2.4 -2.4 10 0 2.4 2.4 0 10 -2.4 2.4 -10 0 -2.4 -2.4Z"
+                  />
+                  <path
+                    className="tw"
+                    style={{ '--t': '0.9s' } as React.CSSProperties}
+                    transform="translate(182 134) scale(0.65)"
+                    d="M0 -10 L2.4 -2.4 10 0 2.4 2.4 0 10 -2.4 2.4 -10 0 -2.4 -2.4Z"
+                  />
+                  <path
+                    className="tw"
+                    style={{ '--t': '1.25s' } as React.CSSProperties}
+                    transform="translate(56 128) scale(0.72)"
+                    d="M0 -10 L2.4 -2.4 10 0 2.4 2.4 0 10 -2.4 2.4 -10 0 -2.4 -2.4Z"
+                  />
+                  <path
+                    className="tw"
+                    style={{ '--t': '0.7s' } as React.CSSProperties}
+                    transform="translate(120 26) scale(0.62)"
+                    d="M0 -10 L2.4 -2.4 10 0 2.4 2.4 0 10 -2.4 2.4 -10 0 -2.4 -2.4Z"
+                  />
+                </g>
+              </svg>
+            </div>
           </div>
         </div>
       </section>
@@ -537,9 +627,9 @@ export function RecoveryAndHelpSection({
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="liquid-glass-form grid gap-4 rounded-2xl border-t-4 border-t-[#8440c6]/80 p-6 sm:p-7"
+            className="liquid-glass-form grid gap-4 rounded-2xl border-t-4 border-t-[#8440c6]/80 p-5 sm:p-7"
           >
-            <div className="flex items-center justify-between gap-2 border-b border-white/75 pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/75 pb-3">
               <span className="font-mono-label flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.05em] text-[#7a3fb8]">
                 <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                   <path
